@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic identification tool</title>
+<meta name="claude:search" content="A step-by-step workbook for first-year PhD scholars who are choosing a research topic with AI tools. Each step builds a ready-to-copy prompt, lets the scholar paste the answers from two AI tools, and carries the chosen domain, gap and question into the next step. Red and white theme, with a reality check against real papers, a score comparison and a final topic card. Also known as a PhD topic selection assistant or prompt workflow tool.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the step</a>
+<header class="top" id="top">
+  <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false">Steps</button>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">T</span>
+    <span class="brand-text"><strong>Topic Identification Tool</strong><small>AI Tools for Research, first-year PhD</small></span>
+  </div>
+  <div class="progress" aria-live="polite">
+    <span id="progressText">0 of 6 core steps done</span>
+    <span class="bar"><span id="progressBar"></span></span>
+  </div>
+  <div class="top-actions">
+    <span class="saved" id="savedNote" title="Autosave status"></span>
+    <button class="btn ghost" id="saveBtn" type="button">Save or load</button>
+    <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Fullscreen</button>
+  </div>
+</header>
+<nav class="trail" id="trail" aria-label="Your topic so far"></nav>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Steps"></aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Save or load your session</h2>
+      <button class="btn ghost" id="modalClose" type="button">Close</button>
+    </div>
+    <p class="muted">Your work is saved in this browser automatically, but a shared or private browser can lose it. At the end of class, copy the text below and keep it, or download it. To continue later, paste it back and load it.</p>
+    <label for="sessionText" class="lbl">Session text</label>
+    <textarea id="sessionText" class="mono" rows="9" spellcheck="false"></textarea>
+    <div class="row wrap">
+      <button class="btn" id="sessCopy" type="button">Copy</button>
+      <button class="btn" id="sessDownload" type="button">Download file</button>
+      <button class="btn secondary" id="sessLoad" type="button">Load the text above</button>
+      <label class="btn secondary filebtn" for="sessFile">Load from file<input type="file" id="sessFile" accept=".json,application/json"></label>
+    </div>
+    <p class="msg" id="sessMsg" role="status"></p>
+    <hr>
+    <div class="row wrap">
+      <button class="btn danger" id="sessReset" type="button">Start a new session</button>
+      <span class="muted small">This clears every box. Download or copy your session first.</span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*__DATA__*/;
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

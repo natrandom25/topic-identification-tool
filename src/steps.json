@@ -1,0 +1,261 @@
+{
+  "tools": ["ChatGPT", "Gemini", "Claude", "DeepSeek", "Perplexity", "Copilot", "Other"],
+  "ctxFields": [
+    {"key": "name", "label": "Your name", "type": "text", "placeholder": "Used on your Topic Card only", "inPrompt": false},
+    {"key": "area", "label": "Broad area", "type": "text", "placeholder": "for example, Digital Marketing", "line": "Broad area"},
+    {"key": "background", "label": "Your background", "type": "text", "placeholder": "for example, 10 years in banking, or MBA in HR", "line": "My background"},
+    {"key": "region", "label": "Country or region where you can collect data", "type": "text", "placeholder": "for example, India, Pune", "line": "Country or region where I can collect data"},
+    {"key": "data", "label": "Data you can really access", "type": "text", "placeholder": "for example, employees of my company, public datasets, survey of students", "line": "Data I can really access"},
+    {"key": "method", "label": "Method you lean towards", "type": "select", "options": ["", "Quantitative", "Qualitative", "Mixed methods", "Not sure"], "line": "Method I lean towards"},
+    {"key": "time", "label": "Time for your PhD", "type": "text", "placeholder": "for example, 3 to 4 years", "line": "Time for my PhD"}
+  ],
+  "ctxConstantLine": "Target journals: Scopus Q1 or Q2 in management",
+  "groups": [
+    {"title": "Today", "ids": ["start", "s1", "s2", "s3", "s4", "s5", "sA", "s8"]},
+    {"title": "Extras", "ids": ["sB", "sC"]},
+    {"title": "Reference", "ids": ["ex"]},
+    {"title": "Submit", "ids": ["card"]},
+    {"title": "Next session", "ids": ["s6", "s7"]}
+  ],
+  "core": ["s1", "s2", "s4", "s5", "sA", "s8"],
+  "trail": [
+    {"label": "Area", "path": "ctx.area", "go": "start"},
+    {"label": "Domain", "path": "s1.dec.domain", "go": "s1"},
+    {"label": "Subdomain", "path": "s2.dec.subdomain", "go": "s2"},
+    {"label": "Gap", "path": "s4.dec.gap", "go": "s4"},
+    {"label": "Question", "path": "s5.dec.rq", "go": "s5"},
+    {"label": "Title", "path": ["s8.dec.finalTitle", "s4.dec.title"], "go": "s8"}
+  ],
+  "steps": [
+    {
+      "id": "ex", "num": "Reference", "title": "Sample topics", "tag": "optional", "module": "samples", "next": "s2",
+      "purpose": "36 sample management topics, each tied to a real 2025 to 2026 paper. Use them to see what a researchable topic looks like. Do not copy one without your own real-paper check."
+    },
+    {
+      "id": "start", "num": "Start", "title": "Start here", "tag": "core", "module": "start",
+      "purpose": "Fill in your context once. Every prompt in this tool will use it, so the AI gives advice that fits you."
+    },
+    {
+      "id": "s1", "num": "Step 1", "title": "Map the domain", "tag": "core", "minutes": 30, "next": "s2",
+      "purpose": "See the whole field, then shortlist domains. You get 20 domains and a top 5 from each tool.",
+      "checkBefore": "Run this in two different tools. Compare the two top 5 lists. Pick from where they agree, not from one tool only.",
+      "inputs": [
+        {"key": "area", "label": "Broad area", "type": "text", "auto": "ctx.area", "required": true, "placeholder": "for example, Digital Marketing"},
+        {"key": "startYear", "label": "Start year", "type": "text", "default": "2026", "short": true},
+        {"key": "endYear", "label": "End year", "type": "text", "default": "2030", "short": true}
+      ],
+      "outputs": 2,
+      "compare": {"title": "Top 5 domains from each tool", "hint": "Copy the AI's \"Top 5 most promising domains\" into each box, one per line.", "target": "domain"},
+      "decisions": [
+        {"key": "domain", "label": "Domain you choose (goes to Step 2)", "type": "text", "required": true, "placeholder": "One domain"},
+        {"key": "shortlist", "label": "Other domains on your shortlist", "type": "textarea", "rows": 2},
+        {"key": "reason", "label": "Why this one? Use maturity and risk, not excitement", "type": "textarea", "rows": 2, "required": true}
+      ],
+      "checks": [
+        "I ran the prompt in two different tools",
+        "I compared the two top 5 lists",
+        "I chose with a reason, not a feeling",
+        "I saved both outputs"
+      ]
+    },
+    {
+      "id": "s2", "num": "Step 2", "title": "Narrow to emerging areas", "tag": "core", "minutes": 20, "next": "s3", "skip": "s4",
+      "purpose": "Go one level deeper inside your chosen domain and pick ONE area.",
+      "checkBefore": "Choose ONE area using maturity and risk. A Nascent area may have no journal home. An Established area is crowded. Most good topics sit in Emerging or Growing. The maturity and publication ratings are the AI's guesses.",
+      "inputs": [
+        {"key": "domain", "label": "Domain", "type": "text", "auto": "s1.dec.domain", "required": true},
+        {"key": "startYear", "label": "Start year", "type": "text", "auto": "s1.in.startYear", "default": "2026", "short": true},
+        {"key": "endYear", "label": "End year", "type": "text", "auto": "s1.in.endYear", "default": "2030", "short": true}
+      ],
+      "outputs": 2,
+      "compare": {"title": "Top 5 emerging areas from each tool", "hint": "Copy each tool's \"Top 5 most promising areas\", one per line.", "target": "subdomain"},
+      "decisions": [
+        {"key": "subdomain", "label": "Subdomain you choose (goes to Step 3 and Step 4)", "type": "text", "required": true, "placeholder": "One narrowed area"},
+        {"key": "maturity", "label": "Maturity of this area", "type": "select", "options": ["", "Nascent", "Emerging", "Growing", "Established"], "required": true},
+        {"key": "risk", "label": "Main risk (too new, too crowded, or hard to get data)", "type": "text"},
+        {"key": "reason", "label": "Why this area?", "type": "textarea", "rows": 2, "required": true}
+      ],
+      "checks": [
+        "I ran the prompt in two different tools",
+        "I read the maturity level and the risk of my area",
+        "I chose ONE area, not two",
+        "I did not choose it only because it sounds exciting"
+      ]
+    },
+    {
+      "id": "s3", "num": "Step 3", "title": "Literature landscape", "tag": "optional", "minutes": 15, "next": "s4",
+      "purpose": "Understand the theories and debates before you search for gaps. Skip this if time is short.",
+      "checkBefore": "This is where AI invents authors most often. Treat every author and theory as a lead to check, not a fact. Search each one in Google Scholar before you use it.",
+      "inputs": [
+        {"key": "subdomain", "label": "Narrowed subdomain", "type": "text", "auto": "s2.dec.subdomain", "required": true}
+      ],
+      "outputs": 1,
+      "decisions": [
+        {"key": "leads", "label": "Gap leads worth testing (one per line; goes to Step 4)", "type": "textarea", "rows": 3},
+        {"key": "theories", "label": "Theories to check (mark each one you verified)", "type": "textarea", "rows": 2},
+        {"key": "keywords", "label": "Search keywords to use", "type": "textarea", "rows": 2}
+      ],
+      "checks": [
+        "I searched each named author or theory in Google Scholar",
+        "I dropped any author or theory I could not find",
+        "I separated established ideas from contested ones"
+      ]
+    },
+    {
+      "id": "s4", "num": "Step 4", "title": "Find the research gap", "tag": "core", "minutes": 20, "next": "s5",
+      "purpose": "Turn the subdomain into a specific gap and a working title.",
+      "checkBefore": "A gap that only changes the country, the sample or one variable is weak. Ask: would a reviewer say this is the same study in a new place? If yes, pick another gap.",
+      "inputs": [
+        {"key": "subdomain", "label": "Narrowed subdomain", "type": "text", "auto": "s2.dec.subdomain", "required": true},
+        {"key": "leads", "label": "Gap leads from Step 3 (optional)", "type": "textarea", "rows": 2, "auto": "s3.dec.leads"}
+      ],
+      "outputs": 2,
+      "decisions": [
+        {"key": "gap", "label": "The gap you choose, in 1 or 2 sentences (goes to Step 5)", "type": "textarea", "rows": 3, "required": true},
+        {"key": "title", "label": "Working title (goes to Step 8)", "type": "text", "required": true},
+        {"key": "gapType", "label": "Gap type", "type": "select", "options": ["", "Theoretical", "Empirical", "Methodological", "Contextual", "Population", "Time"]},
+        {"key": "reason", "label": "Why is this gap real and not just a new place?", "type": "textarea", "rows": 2, "required": true}
+      ],
+      "checks": [
+        "My gap is more than a new country, sample or variable",
+        "I copied the AI's search phrases for my gap",
+        "I ran the prompt in two different tools",
+        "I wrote my gap in my own words"
+      ]
+    },
+    {
+      "id": "s5", "num": "Step 5", "title": "Research questions", "tag": "core", "minutes": 10, "next": "sA",
+      "purpose": "Turn the gap into focused questions and pick one primary question.",
+      "checkBefore": "Pick one primary question that you can answer with data you can really get. The 1 to 5 scores are the AI's guess. Use them only to compare options.",
+      "inputs": [
+        {"key": "gap", "label": "Your gap", "type": "textarea", "rows": 3, "auto": "s4.dec.gap", "required": true}
+      ],
+      "outputs": 2,
+      "compare": {"title": "Top 3 questions from each tool", "hint": "Copy each tool's top 3 questions, one per line.", "target": "rq"},
+      "decisions": [
+        {"key": "rq", "label": "Your primary research question (goes to the reality check)", "type": "textarea", "rows": 3, "required": true},
+        {"key": "method", "label": "Method that fits it", "type": "select", "options": ["", "Quantitative", "Qualitative", "Mixed methods", "Experimental", "Predictive or AI based"]},
+        {"key": "weakness", "label": "One weakness of this question", "type": "text"}
+      ],
+      "checks": [
+        "I picked ONE primary question",
+        "I can get the data this question needs",
+        "A reviewer could not call it the same study in a new place"
+      ]
+    },
+    {
+      "id": "sA", "num": "Reality check", "title": "Test your gap with real papers", "tag": "core", "minutes": 25, "next": "s8", "module": "papers",
+      "purpose": "AI overstates novelty. Search for real papers yourself and see if your gap is still open. The AI gives search strings, not papers, so nothing can be made up.",
+      "checkBefore": "Open every paper and confirm it exists. Class goal: 5 verified papers. Before you meet your guide: 15 or more. If your gap is already covered, go back to Step 4. That is a good result, not a failure.",
+      "inputs": [
+        {"key": "gap", "label": "Your gap", "type": "textarea", "rows": 3, "auto": "s4.dec.gap", "required": true},
+        {"key": "rq", "label": "Your research question", "type": "textarea", "rows": 3, "auto": "s5.dec.rq", "required": true}
+      ],
+      "outputs": 1,
+      "outputLabel": "Paste the search strings the AI gave you",
+      "decisions": [
+        {"key": "verdict", "label": "What did the real papers show?", "type": "select", "options": ["", "Gap is still open", "Gap is partly covered", "Gap is already covered"], "required": true},
+        {"key": "evidence", "label": "What you found, in one or two sentences", "type": "textarea", "rows": 3, "required": true},
+        {"key": "nextMove", "label": "What you will change or do next", "type": "text"}
+      ],
+      "checks": [
+        "I ran my searches in Google Scholar, Elicit or Scopus",
+        "I opened every paper and confirmed it exists",
+        "I wrote why each paper does not cover my gap",
+        "I know I need 15 or more before I meet my guide"
+      ]
+    },
+    {
+      "id": "s8", "num": "Step 8", "title": "Score the topic", "tag": "core", "minutes": 15, "next": "card", "module": "scores",
+      "purpose": "Get a critical review and two stronger titles from two tools, then read the scores with suspicion.",
+      "checkBefore": "A high score is not a pass. Ask for similar scores from two tools. Then check against real papers and your guide. If you reword the prompt to raise the score, the score does not count.",
+      "inputs": [
+        {"key": "title", "label": "Working title", "type": "text", "auto": "s4.dec.title", "required": true},
+        {"key": "gap", "label": "Gap (optional, helps the review)", "type": "textarea", "rows": 2, "auto": "s4.dec.gap"},
+        {"key": "rq", "label": "Research question (optional)", "type": "textarea", "rows": 2, "auto": "s5.dec.rq"}
+      ],
+      "outputs": 2,
+      "decisions": [
+        {"key": "finalTitle", "label": "Final working title (pick an AI upgrade or write your own)", "type": "text", "required": true},
+        {"key": "verdict", "label": "Verdict you accept after the real-paper check", "type": "select", "options": ["", "Strong", "Promising with refinement", "Weak", "Not recommended"], "required": true},
+        {"key": "fix", "label": "What you will fix before you meet your guide", "type": "textarea", "rows": 2}
+      ],
+      "checks": [
+        "Two different tools scored the topic",
+        "I know an AI score is a guess, not proof",
+        "I did not reword the prompt to raise a score",
+        "I compared the scores with my real-paper check"
+      ]
+    },
+    {
+      "id": "sB", "num": "Extra", "title": "Compare two tools", "tag": "optional", "minutes": 10, "module": "cmpsel", "next": "card",
+      "purpose": "Pick a step. This page builds a prompt from the two answers you pasted there, so a third tool can tell you what is reliable.",
+      "checkBefore": "The comparing tool can only work with what you paste. It may still make errors, so use its list of things to verify.",
+      "inputs": [
+        {"key": "which", "label": "Which step do you want to compare?", "type": "select", "default": "s1", "options": [
+          {"v": "s1", "l": "Step 1: Map the domain"},
+          {"v": "s2", "l": "Step 2: Narrow to emerging areas"},
+          {"v": "s4", "l": "Step 4: Find the research gap"},
+          {"v": "s5", "l": "Step 5: Research questions"},
+          {"v": "s8", "l": "Step 8: Score the topic"}
+        ]}
+      ],
+      "outputs": 1,
+      "outputLabel": "Paste the comparison answer",
+      "decisions": [
+        {"key": "verify", "label": "Three things you must verify", "type": "textarea", "rows": 3}
+      ],
+      "checks": ["I used the list of named authors and claims to check against real sources"]
+    },
+    {
+      "id": "sC", "num": "Extra", "title": "Hostile reviewer", "tag": "optional", "minutes": 10, "next": "card",
+      "purpose": "Find the weak points before your guide or a journal does.",
+      "checkBefore": "This prompt is blunt on purpose. Use it to find the one weakness to fix first.",
+      "inputs": [
+        {"key": "title", "label": "Working title", "type": "text", "auto": ["s8.dec.finalTitle", "s4.dec.title"], "required": true},
+        {"key": "gap", "label": "Gap", "type": "textarea", "rows": 2, "auto": "s4.dec.gap", "required": true},
+        {"key": "rq", "label": "Research question", "type": "textarea", "rows": 2, "auto": "s5.dec.rq", "required": true}
+      ],
+      "outputs": 1,
+      "decisions": [
+        {"key": "call", "label": "Your call", "type": "select", "options": ["", "Continue", "Change", "Drop"], "required": true},
+        {"key": "fix", "label": "The one weakness you will fix first", "type": "textarea", "rows": 2},
+        {"key": "guideQs", "label": "Questions your guide may ask you", "type": "textarea", "rows": 3}
+      ],
+      "checks": ["I wrote down the three questions my guide may ask"]
+    },
+    {
+      "id": "card", "num": "Submit", "title": "Topic Card", "tag": "core", "module": "card",
+      "purpose": "Everything you decided, in one place. Copy each block into your submission form."
+    },
+    {
+      "id": "s6", "num": "Step 6", "title": "Objectives and contributions", "tag": "later", "minutes": 20, "next": "s7",
+      "purpose": "For the next session. Use this after your topic passes the real-paper check and your guide has seen it.",
+      "checkBefore": "Do not use this step until your guide has seen your topic.",
+      "inputs": [
+        {"key": "rq", "label": "Your research question", "type": "textarea", "rows": 3, "auto": "s5.dec.rq", "required": true}
+      ],
+      "outputs": 1,
+      "decisions": [
+        {"key": "general", "label": "General objective", "type": "textarea", "rows": 2},
+        {"key": "specific", "label": "Specific objectives (one per line)", "type": "textarea", "rows": 4}
+      ],
+      "checks": ["Each objective answers part of my question", "Each contribution comes from an objective"]
+    },
+    {
+      "id": "s7", "num": "Step 7", "title": "Conceptual framework", "tag": "later", "minutes": 25, "next": "card",
+      "purpose": "For the next session. AI frameworks look neat even when they are weak, so check every relationship against real papers.",
+      "checkBefore": "Keep the model small. Every relationship must be supported by real papers.",
+      "inputs": [
+        {"key": "title", "label": "Topic", "type": "text", "auto": ["s8.dec.finalTitle", "s4.dec.title"], "required": true},
+        {"key": "rq", "label": "Your research question", "type": "textarea", "rows": 3, "auto": "s5.dec.rq", "required": true}
+      ],
+      "outputs": 1,
+      "decisions": [
+        {"key": "framework", "label": "Framework in one line (IV to mediator to DV, with moderator)", "type": "textarea", "rows": 2},
+        {"key": "hypotheses", "label": "Hypotheses or propositions (one per line)", "type": "textarea", "rows": 4}
+      ],
+      "checks": ["I checked each relationship against real papers", "I removed variables I could not justify"]
+    }
+  ]
+}

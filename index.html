@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic identification tool</title>
+<meta name="claude:search" content="A step-by-step workbook for first-year PhD scholars who are choosing a research topic with AI tools. Each step builds a ready-to-copy prompt, lets the scholar paste the answers from two AI tools, and carries the chosen domain, gap and question into the next step. Red and white theme, with a reality check against real papers, a score comparison and a final topic card. Also known as a PhD topic selection assistant or prompt workflow tool.">
+<style>
+:root{
+  /* Plan: red and white only. Red is the one accent. State is shown by shape and text as well as colour.
+     Layout: top bar, topic trail, steps on the left, one working column on the right. */
+  --red:#c41230;
+  --red-dark:#8f0d22;
+  --red-soft:#fdeceF;
+  --red-tint:#fff6f7;
+  --red-line:#efc5cc;
+  --ink:#251517;
+  --muted:#6e5b5e;
+  --white:#ffffff;
+  --shadow:0 1px 2px rgba(143,13,34,.08),0 4px 14px rgba(143,13,34,.06);
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--white);color:var(--ink);font:16px/1.5 var(--sans);display:flex;flex-direction:column;min-height:0}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0 0 .6em}
+button,input,select,textarea{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:8px 12px;z-index:50}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.mono{font-family:var(--mono)}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--red-line);margin:14px 0}
+
+/* Top bar */
+.top{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--red);color:#fff;position:relative;z-index:20;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#fff;color:var(--red);font:800 20px var(--head)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font:700 1.05rem var(--head)}
+.brand-text small{opacity:.9;font-size:.78rem}
+.progress{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:.88rem}
+.bar{display:block;width:140px;height:8px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
+.top-actions{display:flex;align-items:center;gap:8px}
+.saved{font-size:.78rem;opacity:.9}
+.top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
+.top .btn.ghost:hover{background:rgba(255,255,255,.16)}
+.menu-btn{display:none}
+
+/* Trail */
+.trail{display:flex;gap:6px;align-items:stretch;padding:8px 18px;background:var(--red-tint);border-bottom:1px solid var(--red-line);overflow-x:auto}
+.crumb{flex:0 0 auto;max-width:260px;text-align:left;background:#fff;border:1px solid var(--red-line);border-radius:8px;padding:4px 10px;cursor:pointer;display:flex;flex-direction:column;min-width:96px}
+.crumb:hover{border-color:var(--red)}
+.crumb small{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red-dark);font-weight:700}
+.crumb span{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb.empty span{color:#a99093}
+.crumb.filled{border-color:var(--red);background:#fff}
+.crumb.filled small::after{content:" \2713"}
+.crumb-arrow{align-self:center;color:var(--red);flex:0 0 auto}
+
+/* Layout */
+.layout{display:flex;flex:1;min-height:0}
+.side{width:290px;flex:0 0 290px;border-right:1px solid var(--red-line);padding:14px 12px;overflow-y:auto;background:#fff}
+.main{flex:1;min-width:0;overflow-y:auto;padding:22px clamp(16px,3vw,40px) 60px;background:#fff}
+.main > .page{max-width:900px;margin:0 auto}
+
+/* Sidebar */
+.grp{font:700 .72rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--red-dark);margin:14px 6px 6px}
+.grp:first-child{margin-top:2px}
+.nav-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 10px;cursor:pointer}
+.nav-item:hover{background:var(--red-tint)}
+.nav-item.cur{background:var(--red-soft);border-color:var(--red)}
+.nav-item .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.nav-item .t b{font-size:.92rem}
+.nav-item .t small{color:var(--muted);font-size:.76rem}
+.dot{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--red-line);display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--red);background:#fff}
+.dot.wip{border-color:var(--red);background:linear-gradient(90deg,var(--red) 50%,#fff 50%)}
+.dot.done{background:var(--red);border-color:var(--red);color:#fff}
+.dot.done::after{content:"\2713"}
+.pill{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 8px;border:1px solid var(--red-line);color:var(--red-dark);background:#fff;white-space:nowrap}
+.pill.core{background:var(--red);border-color:var(--red);color:#fff}
+.pill.later{background:var(--red-soft)}
+.pill.time{border-style:dashed}
+
+/* Page */
+.phead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.snum{flex:0 0 auto;border-radius:10px;background:var(--red);color:#fff;font:700 .85rem var(--head);padding:6px 10px;margin-top:4px;white-space:nowrap}
+.phead h1{font-size:clamp(1.5rem,3vw,2rem);color:var(--ink)}
+.phead .meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.purpose{font-size:1.04rem;max-width:68ch}
+.callout{background:var(--red-soft);border-left:5px solid var(--red);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0 18px;max-width:78ch}
+.callout b{color:var(--red-dark)}
+.callout.warn{background:#fff;border:2px solid var(--red);border-left-width:8px;border-radius:8px}
+.card{background:#fff;border:1px solid var(--red-line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
+.card > h2{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin-bottom:10px}
+.card > h2 .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem;flex:0 0 auto}
+.card > h2 .aside{margin-left:auto;font:500 .8rem var(--sans);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields{display:grid;gap:12px}
+.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.span{grid-column:1/-1}
+.lbl{font-weight:600;font-size:.9rem}
+.hint{color:var(--muted);font-size:.82rem}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--red-line);border-radius:8px;padding:8px 10px;background:#fff;min-width:0}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px var(--red-soft)}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;color:var(--red-dark);background:var(--red-soft);border-radius:99px;padding:1px 9px;margin-left:6px;font-weight:600}
+.badge button{background:none;border:0;color:var(--red);text-decoration:underline;cursor:pointer;padding:0;font-size:.74rem}
+.req{color:var(--red);font-weight:800}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:9px;padding:8px 16px;font-weight:650;cursor:pointer;line-height:1.2;text-decoration:none}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.secondary{background:#fff;color:var(--red)}
+.btn.secondary:hover{background:var(--red-soft)}
+.btn.ghost{background:transparent;color:var(--red);padding:6px 12px}
+.btn.ghost:hover{background:var(--red-soft)}
+.btn.danger{background:#fff;color:var(--red-dark);border-style:dashed}
+.btn.danger.armed{background:var(--red);color:#fff;border-style:solid}
+.btn.sm{padding:4px 10px;font-size:.84rem}
+.filebtn input{display:none}
+
+/* Prompt */
+.ptool{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ptool label{display:flex;gap:6px;align-items:center;font-size:.88rem}
+.ptool select{width:auto}
+.ptool input[type=checkbox],.chk input{width:18px;height:18px;accent-color:var(--red)}
+.miss-chip{font-size:.8rem;font-weight:700;color:var(--red-dark);background:var(--red-soft);border:1px solid var(--red);border-radius:99px;padding:2px 10px}
+.miss-chip.ok{background:#fff;border-color:var(--red-line);color:var(--muted);font-weight:500}
+.prompt{font:.86rem/1.5 var(--mono);background:var(--red-tint);border:1px solid var(--red-line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin:0}
+.prompt.open{max-height:none}
+mark.miss{background:var(--red);color:#fff;border-radius:4px;padding:0 4px;font-weight:700}
+
+/* Outputs */
+.out textarea{min-height:150px;font:.9rem/1.45 var(--mono)}
+.out .top-row{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.out .top-row select{width:auto}
+.out .count{margin-left:auto;font-size:.8rem;color:var(--muted)}
+
+/* Compare chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:1.5px solid var(--red);background:#fff;color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:.88rem;text-align:left;max-width:100%}
+.chip:hover{background:var(--red-soft)}
+.chip.both{background:var(--red);color:#fff}
+.chip.both:hover{background:var(--red-dark)}
+.chip.sel{outline:3px solid var(--red-dark);outline-offset:2px}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:99px;border:1.5px solid var(--red);vertical-align:-1px;margin-right:4px}
+.legend i.f{background:var(--red)}
+
+/* Checks */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.chk span{flex:1}
+
+/* Scores */
+.table-wrap{overflow-x:auto}
+table.scores{border-collapse:collapse;width:100%;min-width:420px}
+table.scores th,table.scores td{border-bottom:1px solid var(--red-line);padding:6px 8px;text-align:center}
+table.scores th:first-child,table.scores td:first-child{text-align:left}
+table.scores th{font-size:.82rem;color:var(--red-dark);background:var(--red-tint)}
+table.scores input{width:76px;text-align:center}
+td.hi input{border-color:var(--red);background:var(--red-soft);font-weight:700}
+td.diff{font-weight:700}
+td.diff.bad{color:#fff;background:var(--red)}
+.sumline{margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.sumline b.g{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:50%;font-size:.8rem}
+.g.ok{background:var(--red);color:#fff}
+.g.warn{background:#fff;color:var(--red);border:2px solid var(--red)}
+.g.todo{background:#fff;color:var(--muted);border:2px dashed var(--red-line)}
+
+/* Papers */
+.meter{display:flex;align-items:center;gap:10px;margin:4px 0}
+.meter .m-bar{flex:1;height:12px;border-radius:99px;background:var(--red-soft);border:1px solid var(--red-line);overflow:hidden}
+.meter .m-bar span{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.meter b{min-width:150px;font-size:.88rem}
+.paper{border:1px solid var(--red-line);border-radius:10px;padding:12px;margin:10px 0;background:var(--red-tint)}
+.paper .ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.paper .ph b{color:var(--red-dark)}
+.paper .ph .ok-tag{margin-left:auto}
+.pgrid{display:grid;grid-template-columns:2fr 90px 1.4fr 1.1fr;gap:10px}
+.pgrid .span2{grid-column:span 2}
+.pgrid .full{grid-column:1/-1}
+
+/* Card (submission) */
+.blk{border:1px solid var(--red-line);border-radius:10px;margin:12px 0;overflow:hidden}
+.blk-h{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:7px 12px}
+.blk-h b{flex:1}
+.blk-h .btn{background:#fff;color:var(--red);border-color:#fff;padding:3px 12px}
+.blk pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:.92rem/1.5 var(--sans);background:#fff}
+.blk pre.empty{color:#a58e92;font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fact{background:var(--red-tint);border:1px solid var(--red-line);border-radius:10px;padding:8px 12px}
+.fact small{display:block;color:var(--red-dark);font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* Nav row */
+.navrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:2px solid var(--red-soft)}
+.navrow .sp{flex:1}
+.missing-note{width:100%;color:var(--red-dark);font-size:.88rem}
+
+/* Start page */
+.plan{width:100%;border-collapse:collapse;font-size:.92rem}
+.plan td,.plan th{border-bottom:1px solid var(--red-line);padding:6px 8px;text-align:left}
+.plan th{background:var(--red-tint);color:var(--red-dark);font-size:.8rem}
+.howto{counter-reset:h;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.howto li{counter-increment:h;display:flex;gap:10px}
+.howto li::before{content:counter(h);flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+
+/* Modal and toast */
+.modal{position:fixed;inset:0;background:rgba(37,21,23,.55);display:grid;place-items:center;padding:16px;z-index:60}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:14px;border-top:8px solid var(--red);padding:18px 20px;width:min(680px,100%);max-height:92vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.msg{min-height:1.2em;color:var(--red-dark);font-weight:600;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;font-size:.9rem;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+/* Sample topics */
+.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.filters select,.filters input{width:100%}
+.count{color:#555;font-size:.9rem;margin:4px 0 10px}
+.smp{border:1px solid #e6c9ce;border-left:6px solid var(--red);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fff}
+.smp-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.smp h3{margin:6px 0 4px;font-size:1.05rem;line-height:1.3}
+.score{min-width:64px;text-align:center;border-radius:10px;padding:6px 8px;border:2px solid var(--red);color:var(--red-dark)}
+.score b{display:block;font-size:1.5rem;line-height:1.1}.score small{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.score.high{background:var(--red);color:#fff}.score.medium{background:#fbe9ec}.score.low{border-style:dashed;background:#fff}
+.src{margin:4px 0;font-size:.9rem}.nr{color:#666;font-size:.82rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin:8px 0}
+.facts dt{font-size:.72rem;text-transform:uppercase;color:#777;letter-spacing:.04em}.facts dd{margin:0;font-size:.9rem}
+.tip{margin:6px 0;font-size:.9rem}
+.rates{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0}
+.rt{display:flex;align-items:center;gap:6px;font-size:.82rem}.rt select{width:auto}
+.smp-act{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:980px){.filters{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.filters,.facts{grid-template-columns:1fr}.smp-top{flex-direction:column}}
+
+/* Responsive */
+@media (max-width:980px){
+  .menu-btn{display:inline-flex}
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow);width:min(320px,88vw)}
+  .side.open{transform:none}
+  .progress{margin-left:0;order:5}
+  .grid2,.fields.two{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .pgrid .span2{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .top{gap:8px;padding:8px 12px}
+  .brand-text small{display:none}
+  .bar{width:90px}
+  .saved{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  .top,.trail,.side,.navrow,.btn,.toast,.modal,.card:not(.printme){display:none!important}
+  .layout,.main{display:block;overflow:visible;padding:0}
+  .blk-h{background:#fff;color:#000;border-bottom:2px solid #c41230}
+  body{background:#fff}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the step</a>
+<header class="top" id="top">
+  <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false">Steps</button>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">T</span>
+    <span class="brand-text"><strong>Topic Identification Tool</strong><small>AI Tools for Research, first-year PhD</small></span>
+  </div>
+  <div class="progress" aria-live="polite">
+    <span id="progressText">0 of 6 core steps done</span>
+    <span class="bar"><span id="progressBar"></span></span>
+  </div>
+  <div class="top-actions">
+    <span class="saved" id="savedNote" title="Autosave status"></span>
+    <button class="btn ghost" id="saveBtn" type="button">Save or load</button>
+    <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Fullscreen</button>
+  </div>
+</header>
+<nav class="trail" id="trail" aria-label="Your topic so far"></nav>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Steps"></aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Save or load your session</h2>
+      <button class="btn ghost" id="modalClose" type="button">Close</button>
+    </div>
+    <p class="muted">Your work is saved in this browser automatically, but a shared or private browser can lose it. At the end of class, copy the text below and keep it, or download it. To continue later, paste it back and load it.</p>
+    <label for="sessionText" class="lbl">Session text</label>
+    <textarea id="sessionText" class="mono" rows="9" spellcheck="false"></textarea>
+    <div class="row wrap">
+      <button class="btn" id="sessCopy" type="button">Copy</button>
+      <button class="btn" id="sessDownload" type="button">Download file</button>
+      <button class="btn secondary" id="sessLoad" type="button">Load the text above</button>
+      <label class="btn secondary filebtn" for="sessFile">Load from file<input type="file" id="sessFile" accept=".json,application/json"></label>
+    </div>
+    <p class="msg" id="sessMsg" role="status"></p>
+    <hr>
+    <div class="row wrap">
+      <button class="btn danger" id="sessReset" type="button">Start a new session</button>
+      <span class="muted small">This clears every box. Download or copy your session first.</span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"tools":["ChatGPT","Gemini","Claude","DeepSeek","Perplexity","Copilot","Other"],"ctxFields":[{"key":"name","label":"Your name","type":"text","placeholder":"Used on your Topic Card only","inPrompt":false},{"key":"area","label":"Broad area","type":"text","placeholder":"for example, Digital Marketing","line":"Broad area"},{"key":"background","label":"Your background","type":"text","placeholder":"for example, 10 years in banking, or MBA in HR","line":"My background"},{"key":"region","label":"Country or region where you can collect data","type":"text","placeholder":"for example, India, Pune","line":"Country or region where I can collect data"},{"key":"data","label":"Data you can really access","type":"text","placeholder":"for example, employees of my company, public datasets, survey of students","line":"Data I can really access"},{"key":"method","label":"Method you lean towards","type":"select","options":["","Quantitative","Qualitative","Mixed methods","Not sure"],"line":"Method I lean towards"},{"key":"time","label":"Time for your PhD","type":"text","placeholder":"for example, 3 to 4 years","line":"Time for my PhD"}],"ctxConstantLine":"Target journals: Scopus Q1 or Q2 in management","groups":[{"title":"Today","ids":["start","s1","s2","s3","s4","s5","sA","s8"]},{"title":"Extras","ids":["sB","sC"]},{"title":"Reference","ids":["ex"]},{"title":"Submit","ids":["card"]},{"title":"Next session","ids":["s6","s7"]}],"core":["s1","s2","s4","s5","sA","s8"],"trail":[{"label":"Area","path":"ctx.area","go":"start"},{"label":"Domain","path":"s1.dec.domain","go":"s1"},{"label":"Subdomain","path":"s2.dec.subdomain","go":"s2"},{"label":"Gap","path":"s4.dec.gap","go":"s4"},{"label":"Question","path":"s5.dec.rq","go":"s5"},{"label":"Title","path":["s8.dec.finalTitle","s4.dec.title"],"go":"s8"}],"steps":[{"id":"ex","num":"Reference","title":"Sample topics","tag":"optional","module":"samples","next":"s2","purpose":"36 sample management topics, each tied to a real 2025 to 2026 paper. Use them to see what a researchable topic looks like. Do not copy one without your own real-paper check."},{"id":"start","num":"Start","title":"Start here","tag":"core","module":"start","purpose":"Fill in your context once. Every prompt in this tool will use it, so the AI gives advice that fits you."},{"id":"s1","num":"Step 1","title":"Map the domain","tag":"core","minutes":30,"next":"s2","purpose":"See the whole field, then shortlist domains. You get 20 domains and a top 5 from each tool.","checkBefore":"Run this in two different tools. Compare the two top 5 lists. Pick from where they agree, not from one tool only.","inputs":[{"key":"area","label":"Broad area","type":"text","auto":"ctx.area","required":true,"placeholder":"for example, Digital Marketing"},{"key":"startYear","label":"Start year","type":"text","default":"2026","short":true},{"key":"endYear","label":"End year","type":"text","default":"2030","short":true}],"outputs":2,"compare":{"title":"Top 5 domains from each tool","hint":"Copy the AI's \"Top 5 most promising domains\" into each box, one per line.","target":"domain"},"decisions":[{"key":"domain","label":"Domain you choose (goes to Step 2)","type":"text","required":true,"placeholder":"One domain"},{"key":"shortlist","label":"Other domains on your shortlist","type":"textarea","rows":2},{"key":"reason","label":"Why this one? Use maturity and risk, not excitement","type":"textarea","rows":2,"required":true}],"checks":["I ran the prompt in two different tools","I compared the two top 5 lists","I chose with a reason, not a feeling","I saved both outputs"]},{"id":"s2","num":"Step 2","title":"Narrow to emerging areas","tag":"core","minutes":20,"next":"s3","skip":"s4","purpose":"Go one level deeper inside your chosen domain and pick ONE area.","checkBefore":"Choose ONE area using maturity and risk. A Nascent area may have no journal home. An Established area is crowded. Most good topics sit in Emerging or Growing. The maturity and publication ratings are the AI's guesses.","inputs":[{"key":"domain","label":"Domain","type":"text","auto":"s1.dec.domain","required":true},{"key":"startYear","label":"Start year","type":"text","auto":"s1.in.startYear","default":"2026","short":true},{"key":"endYear","label":"End year","type":"text","auto":"s1.in.endYear","default":"2030","short":true}],"outputs":2,"compare":{"title":"Top 5 emerging areas from each tool","hint":"Copy each tool's \"Top 5 most promising areas\", one per line.","target":"subdomain"},"decisions":[{"key":"subdomain","label":"Subdomain you choose (goes to Step 3 and Step 4)","type":"text","required":true,"placeholder":"One narrowed area"},{"key":"maturity","label":"Maturity of this area","type":"select","options":["","Nascent","Emerging","Growing","Established"],"required":true},{"key":"risk","label":"Main risk (too new, too crowded, or hard to get data)","type":"text"},{"key":"reason","label":"Why this area?","type":"textarea","rows":2,"required":true}],"checks":["I ran the prompt in two different tools","I read the maturity level and the risk of my area","I chose ONE area, not two","I did not choose it only because it sounds exciting"]},{"id":"s3","num":"Step 3","title":"Literature landscape","tag":"optional","minutes":15,"next":"s4","purpose":"Understand the theories and debates before you search for gaps. Skip this if time is short.","checkBefore":"This is where AI invents authors most often. Treat every author and theory as a lead to check, not a fact. Search each one in Google Scholar before you use it.","inputs":[{"key":"subdomain","label":"Narrowed subdomain","type":"text","auto":"s2.dec.subdomain","required":true}],"outputs":1,"decisions":[{"key":"leads","label":"Gap leads worth testing (one per line; goes to Step 4)","type":"textarea","rows":3},{"key":"theories","label":"Theories to check (mark each one you verified)","type":"textarea","rows":2},{"key":"keywords","label":"Search keywords to use","type":"textarea","rows":2}],"checks":["I searched each named author or theory in Google Scholar","I dropped any author or theory I could not find","I separated established ideas from contested ones"]},{"id":"s4","num":"Step 4","title":"Find the research gap","tag":"core","minutes":20,"next":"s5","purpose":"Turn the subdomain into a specific gap and a working title.","checkBefore":"A gap that only changes the country, the sample or one variable is weak. Ask: would a reviewer say this is the same study in a new place? If yes, pick another gap.","inputs":[{"key":"subdomain","label":"Narrowed subdomain","type":"text","auto":"s2.dec.subdomain","required":true},{"key":"leads","label":"Gap leads from Step 3 (optional)","type":"textarea","rows":2,"auto":"s3.dec.leads"}],"outputs":2,"decisions":[{"key":"gap","label":"The gap you choose, in 1 or 2 sentences (goes to Step 5)","type":"textarea","rows":3,"required":true},{"key":"title","label":"Working title (goes to Step 8)","type":"text","required":true},{"key":"gapType","label":"Gap type","type":"select","options":["","Theoretical","Empirical","Methodological","Contextual","Population","Time"]},{"key":"reason","label":"Why is this gap real and not just a new place?","type":"textarea","rows":2,"required":true}],"checks":["My gap is more than a new country, sample or variable","I copied the AI's search phrases for my gap","I ran the prompt in two different tools","I wrote my gap in my own words"]},{"id":"s5","num":"Step 5","title":"Research questions","tag":"core","minutes":10,"next":"sA","purpose":"Turn the gap into focused questions and pick one primary question.","checkBefore":"Pick one primary question that you can answer with data you can really get. The 1 to 5 scores are the AI's guess. Use them only to compare options.","inputs":[{"key":"gap","label":"Your gap","type":"textarea","rows":3,"auto":"s4.dec.gap","required":true}],"outputs":2,"compare":{"title":"Top 3 questions from each tool","hint":"Copy each tool's top 3 questions, one per line.","target":"rq"},"decisions":[{"key":"rq","label":"Your primary research question (goes to the reality check)","type":"textarea","rows":3,"required":true},{"key":"method","label":"Method that fits it","type":"select","options":["","Quantitative","Qualitative","Mixed methods","Experimental","Predictive or AI based"]},{"key":"weakness","label":"One weakness of this question","type":"text"}],"checks":["I picked ONE primary question","I can get the data this question needs","A reviewer could not call it the same study in a new place"]},{"id":"sA","num":"Reality check","title":"Test your gap with real papers","tag":"core","minutes":25,"next":"s8","module":"papers","purpose":"AI overstates novelty. Search for real papers yourself and see if your gap is still open. The AI gives search strings, not papers, so nothing can be made up.","checkBefore":"Open every paper and confirm it exists. Class goal: 5 verified papers. Before you meet your guide: 15 or more. If your gap is already covered, go back to Step 4. That is a good result, not a failure.","inputs":[{"key":"gap","label":"Your gap","type":"textarea","rows":3,"auto":"s4.dec.gap","required":true},{"key":"rq","label":"Your research question","type":"textarea","rows":3,"auto":"s5.dec.rq","required":true}],"outputs":1,"outputLabel":"Paste the search strings the AI gave you","decisions":[{"key":"verdict","label":"What did the real papers show?","type":"select","options":["","Gap is still open","Gap is partly covered","Gap is already covered"],"required":true},{"key":"evidence","label":"What you found, in one or two sentences","type":"textarea","rows":3,"required":true},{"key":"nextMove","label":"What you will change or do next","type":"text"}],"checks":["I ran my searches in Google Scholar, Elicit or Scopus","I opened every paper and confirmed it exists","I wrote why each paper does not cover my gap","I know I need 15 or more before I meet my guide"]},{"id":"s8","num":"Step 8","title":"Score the topic","tag":"core","minutes":15,"next":"card","module":"scores","purpose":"Get a critical review and two stronger titles from two tools, then read the scores with suspicion.","checkBefore":"A high score is not a pass. Ask for similar scores from two tools. Then check against real papers and your guide. If you reword the prompt to raise the score, the score does not count.","inputs":[{"key":"title","label":"Working title","type":"text","auto":"s4.dec.title","required":true},{"key":"gap","label":"Gap (optional, helps the review)","type":"textarea","rows":2,"auto":"s4.dec.gap"},{"key":"rq","label":"Research question (optional)","type":"textarea","rows":2,"auto":"s5.dec.rq"}],"outputs":2,"decisions":[{"key":"finalTitle","label":"Final working title (pick an AI upgrade or write your own)","type":"text","required":true},{"key":"verdict","label":"Verdict you accept after the real-paper check","type":"select","options":["","Strong","Promising with refinement","Weak","Not recommended"],"required":true},{"key":"fix","label":"What you will fix before you meet your guide","type":"textarea","rows":2}],"checks":["Two different tools scored the topic","I know an AI score is a guess, not proof","I did not reword the prompt to raise a score","I compared the scores with my real-paper check"]},{"id":"sB","num":"Extra","title":"Compare two tools","tag":"optional","minutes":10,"module":"cmpsel","next":"card","purpose":"Pick a step. This page builds a prompt from the two answers you pasted there, so a third tool can tell you what is reliable.","checkBefore":"The comparing tool can only work with what you paste. It may still make errors, so use its list of things to verify.","inputs":[{"key":"which","label":"Which step do you want to compare?","type":"select","default":"s1","options":[{"v":"s1","l":"Step 1: Map the domain"},{"v":"s2","l":"Step 2: Narrow to emerging areas"},{"v":"s4","l":"Step 4: Find the research gap"},{"v":"s5","l":"Step 5: Research questions"},{"v":"s8","l":"Step 8: Score the topic"}]}],"outputs":1,"outputLabel":"Paste the comparison answer","decisions":[{"key":"verify","label":"Three things you must verify","type":"textarea","rows":3}],"checks":["I used the list of named authors and claims to check against real sources"]},{"id":"sC","num":"Extra","title":"Hostile reviewer","tag":"optional","minutes":10,"next":"card","purpose":"Find the weak points before your guide or a journal does.","checkBefore":"This prompt is blunt on purpose. Use it to find the one weakness to fix first.","inputs":[{"key":"title","label":"Working title","type":"text","auto":["s8.dec.finalTitle","s4.dec.title"],"required":true},{"key":"gap","label":"Gap","type":"textarea","rows":2,"auto":"s4.dec.gap","required":true},{"key":"rq","label":"Research question","type":"textarea","rows":2,"auto":"s5.dec.rq","required":true}],"outputs":1,"decisions":[{"key":"call","label":"Your call","type":"select","options":["","Continue","Change","Drop"],"required":true},{"key":"fix","label":"The one weakness you will fix first","type":"textarea","rows":2},{"key":"guideQs","label":"Questions your guide may ask you","type":"textarea","rows":3}],"checks":["I wrote down the three questions my guide may ask"]},{"id":"card","num":"Submit","title":"Topic Card","tag":"core","module":"card","purpose":"Everything you decided, in one place. Copy each block into your submission form."},{"id":"s6","num":"Step 6","title":"Objectives and contributions","tag":"later","minutes":20,"next":"s7","purpose":"For the next session. Use this after your topic passes the real-paper check and your guide has seen it.","checkBefore":"Do not use this step until your guide has seen your topic.","inputs":[{"key":"rq","label":"Your research question","type":"textarea","rows":3,"auto":"s5.dec.rq","required":true}],"outputs":1,"decisions":[{"key":"general","label":"General objective","type":"textarea","rows":2},{"key":"specific","label":"Specific objectives (one per line)","type":"textarea","rows":4}],"checks":["Each objective answers part of my question","Each contribution comes from an objective"]},{"id":"s7","num":"Step 7","title":"Conceptual framework","tag":"later","minutes":25,"next":"card","purpose":"For the next session. AI frameworks look neat even when they are weak, so check every relationship against real papers.","checkBefore":"Keep the model small. Every relationship must be supported by real papers.","inputs":[{"key":"title","label":"Topic","type":"text","auto":["s8.dec.finalTitle","s4.dec.title"],"required":true},{"key":"rq","label":"Your research question","type":"textarea","rows":3,"auto":"s5.dec.rq","required":true}],"outputs":1,"decisions":[{"key":"framework","label":"Framework in one line (IV to mediator to DV, with moderator)","type":"textarea","rows":2},{"key":"hypotheses","label":"Hypotheses or propositions (one per line)","type":"textarea","rows":4}],"checks":["I checked each relationship against real papers","I removed variables I could not justify"]}],"prompts":{"s1":"{{ctx}}\n\nROLE\nAct as a senior PhD supervisor and management journal editor with deep knowledge of {{area}}.\n\nTASK\nHelp me narrow the broad area of {{area}} into specific research domains suitable for a PhD and for publication in Scopus Q1 or Q2 journals. Look at the period {{startYear}} to {{endYear}}.\n\nAUDIENCE\nA first-year PhD scholar in management who knows the basics of the field and needs help choosing a focused domain.\n\nOUTPUT\n1. A table of 20 research domains inside {{area}}, with these columns:\n| No | Domain | Main research themes | Emerging trend and outlook | PhD opportunity | Maturity (Mature, Growing or Emerging) | Publication potential (High, Medium or Low, with a one-line reason) |\nKeep each cell to one or two short sentences.\n\n2. After the table:\nA. Top 5 most promising domains for a new PhD scholar, with one reason each.\nB. Top 5 emerging domains that are still under-explored.\nC. Top 5 crowded domains where novelty is hard.\nD. The three best domains for me, given my context, with one reason each.\n\nIf the answer is cut off, I will type \"continue from domain N\".\n\nRULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Ratings are estimates with reasons. Be critical. Plain English.","s2":"{{ctx}}\n\nROLE\nAct as a senior professor, PhD supervisor and journal editor with deep knowledge of {{domain}}.\n\nTASK\nFind and critically assess the most promising emerging research areas inside {{domain}} for the period {{startYear}} to {{endYear}}. Focus on areas that are academically significant, relevant to industry, suitable for a PhD, and able to reach Scopus Q1 or Q2 journals.\n\nOUTPUT\n1. A table of 10 emerging areas:\n| No | Area | Why it is emerging (technology, society, economy, rules, behaviour) | Industry relevance | PhD scope (a gap, a sample question, a possible theory, a possible method) | Maturity (Nascent, Emerging, Growing or Established) | Publication potential (High, Medium or Low, with reason) | Main risk (too new, too crowded, or hard to get data) |\nKeep cells short.\n\n2. After the table:\nA. Top 5 most promising areas for PhD research.\nB. Top 5 under-explored opportunities.\nC. Top 3 areas where I should NOT start, and why.\nD. A simple roadmap for an early-career PhD scholar, in 5 steps.\nE. If you had to pick ONE area for me, which one, and what would make that choice wrong?\n\nRULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Ratings are estimates with reasons. Be critical. Plain English.","s3":"{{ctx}}\n\nROLE\nAct as an expert in academic literature reviews and a senior management researcher.\n\nTOPIC\n{{subdomain}}\n\nTASK\nMap the existing academic literature on this topic in simple terms.\n\nOUTPUT\n1. A table with these columns:\n| Key theories | Well-known scholars (only those you are very sure exist; mark each \"verify\") | Major debates | Emerging themes (2025 to 2030) | Possible gaps |\n2. Then:\nA. Top 5 gaps, ranked by novelty, importance, feasibility and publication potential.\nB. Theories that could be extended, combined or challenged.\nC. For each of the top 5 gaps, give two search keywords or phrases I can use in Scopus or Google Scholar to check it.\nD. Which areas are well established, which are contested, and which are speculative.\n\nDo not give paper titles, years, journal names or page numbers.\n\nRULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Be critical. Plain English.","s4":"{{ctx}}\n\nROLE\nAct as an associate editor of a high-impact management journal who often reviews PhD-based papers.\n\nTOPIC\n{{subdomain}}\n\n{{?leads}}GAP LEADS I FOUND EARLIER (test these first, and add others)\n{{leads}}\n\n{{/leads}}TASK\nFind real, defensible research gaps on this topic. A gap must be more than a new country, a new sample or one extra variable. Say so when a gap is weak.\n\nOUTPUT\n1. A table of up to 8 gaps:\n| No | What is already known | The gap | Gap type (theoretical, empirical, methodological, contextual, population or time) | Why it matters | Possible PhD research question | Theory that could explain it | Suitable method | Publication potential (High, Medium or Low, with reason) | Risk that this is already studied |\n2. Then:\nA. Top 5 gaps ranked by novelty, importance and publication potential.\nB. Contexts where research is still limited (industries, places, groups).\nC. Opportunities for the next 5 to 10 years.\nD. Your single recommended direction for me, with a draft working title, and a reason that uses my context.\nE. For your recommended gap, give 3 search phrases I can use in Scopus and Google Scholar to check whether it is already studied.\n\nRULES: Do not invent sources or statistics. Do not name specific papers. Label claims Established, Likely or Speculative. Be critical. Plain English.","s5":"{{ctx}}\n\nROLE\nAct as an experienced PhD supervisor in management research.\n\nRESEARCH GAP\n{{gap}}\n\nTASK\nWrite research questions from this gap. The questions should move from understanding, to explaining, to predicting. Do not make questions that only change the context, the sample or the variables of existing studies.\n\nOUTPUT\n1. Write 5 exploratory questions, 5 explanatory questions and 5 predictive questions.\n2. Give one table for all questions:\n| Rank | Research question | Type | Novelty (1 to 5) | Feasibility (1 to 5) | Publication potential (1 to 5) | Short reason |\n3. Then:\nA. The top 3 questions overall, ranked by novelty plus feasibility plus publication potential.\nB. Why the number 1 question is strongest, and one weakness it still has.\nC. For the top 3, which method suits each: qualitative, quantitative, mixed, experimental or predictive.\nD. Mark any question that a reviewer could call \"the same study in a new place\".\n\nQuestions must be focused enough to become objectives, hypotheses and a framework later.\n\nRULES: Do not invent sources. Scores are estimates with reasons. Be critical. Plain English.","s6":"{{ctx}}\n\nROLE\nAct as an experienced PhD supervisor and senior management researcher.\n\nRESEARCH QUESTION\n{{rq}}\n\nTASK\nTurn this question into a clear PhD structure. Use only what can reasonably come from the question. Do not add objectives, variables, theories or implications that the question does not support.\n\nOUTPUT\n1. One general objective.\n2. Three to five specific objectives. Each must be clear, measurable, feasible in a PhD and linked to the question. Start each with an action verb (identify, explore, examine, assess, analyse, develop, test, evaluate).\n3. Expected contributions: theoretical (which theory it extends, refines, combines or challenges), methodological, contextual, practical.\n4. Practical implications for managers, organisations, policy makers, or others.\n5. An alignment table:\n| Research question | General objective | Specific objectives | Expected contribution | Practical implication |\n6. A check: does each objective answer part of the question, and does each contribution come from an objective? Flag any that do not.\n\nRULES: Do not invent sources. Be critical. Plain English.","s7":"{{ctx}}\n\nROLE\nAct as a senior management researcher and PhD supervisor who is skilled in theory building.\n\nTOPIC\n{{title}}\n\nRESEARCH QUESTION\n{{rq}}\n\nTASK\nBuild a simple, theory-based conceptual framework. Keep it small: no more than 3 independent variables, 1 dependent variable, 1 mediator and 1 moderator, unless you can justify more. Do not add variables just to look complex.\n\nOUTPUT\n1. Independent variables, dependent variable(s), mediators and moderators, with a one-line reason for each.\n2. The theories that explain the relationships, and why each one fits (do not only list names; mark each \"verify\").\n3. For each relationship: direction, theoretical reason, mechanism, whether it is direct, mediated or moderated, and a boundary condition.\n4. A text diagram, for example:\nIV1, IV2 --> Mediator --> DV\nModerator --> (affects the link between Mediator and DV)\n5. Hypotheses (for a quantitative study) or propositions (for a qualitative study).\n6. A short self-check on: theory fit, novelty, parsimony, testability, feasibility, contribution. Name the weakest one.\n\nRULES: Do not invent sources. Label claims Established, Likely or Speculative. Be critical. Plain English.","s8":"{{ctx}}\n\nROLE\nAct as an associate editor of a Scopus Q1 management journal and an experienced PhD supervisor. Be critical, not complimentary.\n\nRESEARCH TOPIC\n{{title}}\n\n{{?gap}}RESEARCH GAP\n{{gap}}\n\n{{/gap}}{{?rq}}RESEARCH QUESTION\n{{rq}}\n\n{{/rq}}SCORING GUIDE\nMost first-draft PhD topics deserve 4 to 6 out of 10. Do not give 8 or above unless you can state why a Q1 editor would agree. If you are unsure, score lower.\n\nOUTPUT\n1. A table:\n| Criterion | Score /10 | Reason | What would raise the score |\nCriteria: Novelty (new phenomenon, relationship, theory, context or method), Feasibility (can I finish in about 3 years with my context?), Data availability (access, quality, sample size, ethics), Industry relevance, Publication potential (Scopus Q1 or Q2, theoretical contribution, rigour).\nNote: this scores Scopus potential only. It says nothing about ABDC or FT50 fit.\n2. Overall score /10.\n3. Key strengths. Major weaknesses. Top 3 desk-rejection risks. What is missing.\n4. Classify the topic as: Strong, Promising with refinement, Weak, or Not recommended.\n5. Rewrite the topic into 2 stronger and more specific versions. For each: what changed, why it is stronger, and what risk remains.\n\nRULES: Do not invent sources. Scores are estimates with reasons. Plain English.","sA":"I will check my research gap against real papers myself. Do not list any papers, authors or journals.\n\nMY GAP\n{{gap}}\n\nMY RESEARCH QUESTION\n{{rq}}\n\nPlease give me:\n1. Five search strings for Scopus using TITLE-ABS-KEY syntax, from narrow to broad, with AND, OR and quotation marks.\n2. Three simpler search phrases for Google Scholar.\n3. Ten synonyms or related terms for my main concepts, so I do not miss papers.\n4. A checklist of 6 questions I should ask about each paper I open, to decide whether it already covers my gap.\n5. Three signs that my gap is already taken, and three signs that it is still open.","sB":"Below are two answers to the same prompt, from two different AI tools. I want to see what is reliable.\n\nANSWER FROM TOOL 1 ({{tool1}})\n{{answer1}}\n\nANSWER FROM TOOL 2 ({{tool2}})\n{{answer2}}\n\nPlease:\n1. List the points where both answers agree.\n2. List the points where they disagree, and say which disagreement matters most.\n3. List claims that appear in only one answer.\n4. List every named author, theory, paper, statistic or journal in either answer, in a table with a column \"How I can check it\".\n5. Tell me which three things I must verify before I trust either answer.\n\nDo not add new facts. Work only with the text I pasted.","sC":"{{ctx}}\n\nAct as a tough reviewer who is looking for reasons to reject this PhD topic.\n\nTOPIC\n{{title}}\n\nGAP\n{{gap}}\n\nRESEARCH QUESTION\n{{rq}}\n\nPlease give:\n1. The five strongest reasons to reject it.\n2. The \"so what\" test: what would a manager or a scholar learn that they do not already know?\n3. The three questions a guide will ask me that I must be ready to answer.\n4. The cheapest test I can run this week to find out if this topic is already taken.\n5. One honest sentence: should I continue, change or drop this topic?\n\nBe direct. Do not soften the answer.","setup":"You will help me choose a PhD research topic in management. Follow these rules in every answer in this chat.\n\n1. Do not invent authors, papers, journals, statistics, quotes or links. If you mention a theory or a scholar, include only ones you are confident exist, and mark each one \"verify\".\n2. Label important claims as Established, Likely or Speculative.\n3. Any score or rating is your estimate, not data. Give a short reason for every score.\n4. Be critical, not flattering. If my idea is weak, too broad or already crowded, say so first.\n5. Use plain English. Explain any jargon in a few words.\n6. If my input is unclear, say what is unclear, then state the assumption you will use.\n7. Keep answers focused. If an answer is long, give a complete first part and wait for me to say \"continue\".\n\nReply only with: \"Ready. Send the first step.\""},"samples":{"weights":{"n":0.25,"f":0.2,"d":0.2,"t":0.15,"j":0.2},"samples":[{"id":"mk1","area":"Marketing","topic":"Does AI use in marketing teams lift firm performance in Indian listed firms?","paper":{"cite":"Mu and Zhang 2025","doi":"10.1007/s11747-024-01076-z","journal":"Journal of the Academy of Marketing Science","ft50":true},"gap":"Context gap","theory":"Resource-based view","method":"Panel regression on annual-report text","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":3,"t":4,"j":4},"tip":"Test in India with annual-report mentions of AI in marketing"},{"id":"mk2","area":"Marketing","topic":"AI companions and loneliness among urban young adults in India","paper":{"cite":"De Freitas 2025","doi":"10.1093/jcr/ucaf040","journal":"Journal of Consumer Research","ft50":true},"gap":"Context gap","theory":"Social connection theory","method":"Two-wave survey plus a small field experiment","data":"Medium","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":3,"d":3,"t":4,"j":4},"tip":"Check ethics approval early; the topic is sensitive"},{"id":"mk3","area":"Marketing","topic":"Disclosing AI use in advertisements and consumer trust","paper":{"cite":"Madathil 2025","doi":"10.1016/j.jretconser.2025.104381","journal":"Journal of Retailing and Consumer Services","ft50":false},"gap":"Method gap","theory":"Persuasion knowledge","method":"Online experiment (2 x 2)","data":"Easy","maturity":"Growing","saturation":"High","r":{"n":3,"f":5,"d":5,"t":4,"j":3},"tip":"Run in English and Hindi to test for language effects"},{"id":"mk4","area":"Marketing","topic":"Generative AI chatbots in frontline service: customer acceptance of service robots","paper":{"cite":"Wirtz and Stock-Homburg 2025","doi":"10.1177/10946705251340487","journal":"Journal of Service Research","ft50":false},"gap":"Conceptual gap","theory":"Service encounter theory","method":"Scenario experiment","data":"Easy","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":4,"d":5,"t":3,"j":4},"tip":"Banking or telecom service settings fit SIDTM well"},{"id":"mk5","area":"Marketing","topic":"Employee fear of AI service robots in Indian hotels","paper":{"cite":"Xu 2025","doi":"10.1016/j.ijhm.2025.104162","journal":"International Journal of Hospitality Management","ft50":false},"gap":"Context gap","theory":"Conservation of resources theory","method":"Survey, PLS-SEM","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":3,"t":4,"j":3},"tip":"Hospitality access needs a gatekeeper; plan for it"},{"id":"hr1","area":"HRM and OB","topic":"Algorithmic management and gig workers: the good and bad effects","paper":{"cite":"Zhou 2025","doi":"10.1002/hrm.70009","journal":"Human Resource Management","ft50":false},"gap":"Context gap","theory":"Attribution theory","method":"Two-wave survey of delivery or ride workers","data":"Medium","maturity":"Growing","saturation":"High","r":{"n":3,"f":3,"d":3,"t":4,"j":4},"tip":"Platform workers are hard to reach; use union or driver groups"},{"id":"hr2","area":"HRM and OB","topic":"Algorithmic management and unsafe behaviour of gig workers","paper":{"cite":"Zhu 2026","doi":"10.1002/hrm.70073","journal":"Human Resource Management","ft50":false},"gap":"Mechanism gap","theory":"Job demands-resources model","method":"Survey with moderated mediation","data":"Medium","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":3,"d":3,"t":4,"j":4},"tip":"Road-safety angle is strong for India"},{"id":"hr3","area":"HRM and OB","topic":"AI adoption and employee service performance: gain or pain","paper":{"cite":"Quan 2025","doi":"10.1002/job.70023","journal":"Journal of Organizational Behavior","ft50":false},"gap":"Boundary gap","theory":"Job demands-resources model","method":"Multi-source survey","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":3,"t":4,"j":4},"tip":"Test moderators such as digital skill and job security"},{"id":"hr4","area":"HRM and OB","topic":"Human and AI teams: how workers read signals about the AI teammate","paper":{"cite":"Smith 2025","doi":"10.1002/job.2856","journal":"Journal of Organizational Behavior","ft50":false},"gap":"Theory gap","theory":"Signaling theory","method":"Lab or vignette experiment","data":"Easy","maturity":"Emerging","saturation":"Low","r":{"n":4,"f":4,"d":5,"t":4,"j":4},"tip":"Student samples are weak; add working managers"},{"id":"hr5","area":"HRM and OB","topic":"Work experience of gig platform workers in India","paper":{"cite":"Malhotra and Agrawal 2025","doi":"10.1111/ntwe.12337","journal":"New Technology, Work and Employment","ft50":false},"gap":"Replication gap","theory":"Labour process theory","method":"Qualitative interviews","data":"Medium","maturity":"Emerging","saturation":"Low","r":{"n":3,"f":4,"d":3,"t":3,"j":3},"tip":"Very close to the sample; do not copy, extend to a new city or platform"},{"id":"st1","area":"Strategy and innovation","topic":"How AI improves decision making: lessons from a game with clear outcomes","paper":{"cite":"Choi 2025","doi":"10.1002/smj.3694","journal":"Strategic Management Journal","ft50":true},"gap":"Context gap","theory":"Behavioural theory of the firm","method":"Archival data analysis","data":"Hard","maturity":"Emerging","saturation":"Low","r":{"n":5,"f":2,"d":2,"t":4,"j":5},"tip":"Needs special data; feasible only with a data partner"},{"id":"st2","area":"Strategy and innovation","topic":"Innovation intermediaries and digital change in SMEs","paper":{"cite":"Hafeez 2025","doi":"10.1016/j.lrp.2025.102525","journal":"Long Range Planning","ft50":false},"gap":"Context gap","theory":"Dynamic capabilities","method":"Survey of SMEs, SEM","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":3,"t":5,"j":4},"tip":"MSME clusters in Pune and Coimbatore are reachable"},{"id":"st3","area":"Strategy and innovation","topic":"Generative AI and routines in creative work","paper":{"cite":"Chu 2025","doi":"10.1016/j.technovation.2025.103209","journal":"Technovation","ft50":false},"gap":"Context gap","theory":"Organizational routines theory","method":"Multiple case study","data":"Medium","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":4,"d":3,"t":4,"j":3},"tip":"Advertising and design studios are good sites"},{"id":"st4","area":"Strategy and innovation","topic":"Strategic AI orientation and technological innovation","paper":{"cite":"Eicke 2025","doi":"10.1111/jpim.70001","journal":"Journal of Product Innovation Management","ft50":false},"gap":"Context gap","theory":"Resource-based view","method":"Text analysis plus panel data","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":3,"d":3,"t":4,"j":4},"tip":"Use annual reports of Indian listed firms"},{"id":"st5","area":"Strategy and innovation","topic":"SME use of AI and the digital divide in a crisis","paper":{"cite":"Muhammad 2025","doi":"10.1016/j.techfore.2025.124184","journal":"Technological Forecasting and Social Change","ft50":false},"gap":"Context gap","theory":"Digital divide theory","method":"Survey, SEM","data":"Easy","maturity":"Growing","saturation":"High","r":{"n":2,"f":5,"d":4,"t":3,"j":3},"tip":"Crowded; needs a sharp angle such as post-flood or post-COVID recovery"},{"id":"op1","area":"Operations and supply chain","topic":"AI capability of buyer and supplier and supply chain resilience","paper":{"cite":"Lu 2025","doi":"10.1108/ijopm-09-2024-0790","journal":"International Journal of Operations and Production Management","ft50":false},"gap":"Context gap","theory":"Dynamic capabilities","method":"Dyadic survey","data":"Hard","maturity":"Growing","saturation":"Medium","r":{"n":4,"f":2,"d":2,"t":4,"j":4},"tip":"Matched buyer and supplier data is the hard part"},{"id":"op2","area":"Operations and supply chain","topic":"Planning systems as drivers of supply chain resilience","paper":{"cite":"Swink 2025","doi":"10.1177/10591478251320528","journal":"Production and Operations Management","ft50":true},"gap":"Context gap","theory":"Information processing theory","method":"Archival firm data","data":"Hard","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":2,"d":2,"t":4,"j":5},"tip":"Needs inventory data; use public listed-firm filings"},{"id":"op3","area":"Operations and supply chain","topic":"Blockchain adoption: stability against flexibility in resilience","paper":{"cite":"Zhou 2025","doi":"10.1016/j.ijpe.2025.109671","journal":"International Journal of Production Economics","ft50":false},"gap":"Mechanism gap","theory":"Dynamic capabilities","method":"Survey, SEM","data":"Medium","maturity":"Growing","saturation":"High","r":{"n":3,"f":4,"d":3,"t":4,"j":3},"tip":"Close to your own blockchain work; check that you add something new"},{"id":"op4","area":"Operations and supply chain","topic":"Which resilience options fit which disruption","paper":{"cite":"Scholten 2025","doi":"10.1111/jscm.12342","journal":"Journal of Supply Chain Management","ft50":false},"gap":"Method gap","theory":"Contingency theory","method":"Case study or Delphi study","data":"Easy","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":4,"t":3,"j":4},"tip":"Delphi with industry experts is quick to run"},{"id":"is1","area":"Information systems","topic":"Generative AI shopping assistants and buyer motivation","paper":{"cite":"Xie 2026","doi":"10.1016/j.ijinfomgt.2025.102983","journal":"International Journal of Information Management","ft50":false},"gap":"Context gap","theory":"Self-determination theory","method":"Survey or experiment","data":"Easy","maturity":"Growing","saturation":"High","r":{"n":3,"f":5,"d":5,"t":4,"j":3},"tip":"Quick but crowded; pick one product category"},{"id":"is2","area":"Information systems","topic":"Experts and AI at the edge of what AI can do","paper":{"cite":"Dell'Acqua 2026","doi":"10.1287/orsc.2025.21838","journal":"Organization Science","ft50":true},"gap":"Context gap","theory":"Task-technology fit","method":"Field or lab experiment","data":"Hard","maturity":"Growing","saturation":"Medium","r":{"n":4,"f":2,"d":2,"t":4,"j":5},"tip":"Needs a firm partner; replicate with students on a smaller task first"},{"id":"is3","area":"Information systems","topic":"Strategic adoption of generative AI in organisations","paper":{"cite":"Seifdar and Amiri 2025","doi":"10.1016/j.ijinfomgt.2025.102932","journal":"International Journal of Information Management","ft50":false},"gap":"Method gap","theory":"Network theory","method":"Agent-based model","data":"Easy","maturity":"Emerging","saturation":"Low","r":{"n":4,"f":4,"d":5,"t":3,"j":3},"tip":"Model-based; no survey needed"},{"id":"fn1","area":"Finance and fintech","topic":"Digital financial inclusion and entrepreneurship","paper":{"cite":"Wei 2025","doi":"10.1016/j.irfa.2024.103806","journal":"International Review of Financial Analysis","ft50":false},"gap":"Context gap","theory":"Financial inclusion theory","method":"Panel regression by state or district","data":"Medium","maturity":"Growing","saturation":"High","r":{"n":3,"f":4,"d":4,"t":3,"j":3},"tip":"RBI and NSO open data can be used"},{"id":"fn2","area":"Finance and fintech","topic":"How fintech literature reviews are built","paper":{"cite":"Pandey 2025","doi":"10.1016/j.frl.2025.107249","journal":"Finance Research Letters","ft50":false},"gap":"Method gap","theory":"Not needed","method":"Bibliometric plus systematic review","data":"Easy","maturity":"Crowded","saturation":"High","r":{"n":2,"f":5,"d":5,"t":2,"j":2},"tip":"Reviews on fintech are many; do not choose this without a new angle"},{"id":"fn3","area":"Finance and fintech","topic":"Fintech lenders against banks in credit competition","paper":{"cite":"Serfes 2025","doi":"10.1016/j.jbankfin.2024.107338","journal":"Journal of Banking and Finance","ft50":false},"gap":"Context gap","theory":"Industrial organisation","method":"Theory model with simulation","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":4,"f":3,"d":3,"t":4,"j":4},"tip":"Needs strong economic modelling skill"},{"id":"fn4","area":"Finance and fintech","topic":"Mobile payment adoption: comparing three models","paper":{"cite":"Srivastava and Shunmugasundaram 2025","doi":"10.1108/md-02-2025-0338","journal":"Management Decision","ft50":false},"gap":"Replication gap","theory":"UTAUT and TAM","method":"Survey, SEM","data":"Easy","maturity":"Crowded","saturation":"High","r":{"n":2,"f":5,"d":5,"t":3,"j":3},"tip":"Very crowded in India; skip unless you bring a new construct"},{"id":"en1","area":"Entrepreneurship","topic":"How startups use generative AI for growth","paper":{"cite":"Rezazadeh 2025","doi":"10.1016/j.jbusres.2025.115320","journal":"Journal of Business Research","ft50":false},"gap":"Context gap","theory":"Dynamic capabilities","method":"Qualitative multiple case study","data":"Medium","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":4,"d":3,"t":4,"j":4},"tip":"Incubators in Pune give access to founders"},{"id":"en2","area":"Entrepreneurship","topic":"How founders find meaning in venturing","paper":{"cite":"Seyb 2025","doi":"10.1016/j.jbusvent.2025.106526","journal":"Journal of Business Venturing","ft50":true},"gap":"Context gap","theory":"Meaning-making theory","method":"Interview study","data":"Medium","maturity":"Emerging","saturation":"Low","r":{"n":4,"f":3,"d":3,"t":4,"j":5},"tip":"Top-tier fit needs deep qualitative craft"},{"id":"es1","area":"Sustainability and ESG","topic":"Does closeness to regulators reduce ESG greenwashing","paper":{"cite":"Zhao 2026","doi":"10.1002/bse.70754","journal":"Business Strategy and the Environment","ft50":false},"gap":"Context gap","theory":"Legitimacy theory","method":"Panel regression with text scores","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":4,"d":3,"t":4,"j":4},"tip":"Use BRSR filings of Indian listed firms"},{"id":"es2","area":"Sustainability and ESG","topic":"ESG-linked pay and greenwashing","paper":{"cite":"Yahya 2026","doi":"10.1002/bse.71837","journal":"Business Strategy and the Environment","ft50":false},"gap":"Mechanism gap","theory":"Agency theory","method":"Panel regression","data":"Medium","maturity":"Emerging","saturation":"Medium","r":{"n":4,"f":3,"d":3,"t":4,"j":4},"tip":"Pay data in India is limited; check availability first"},{"id":"es3","area":"Sustainability and ESG","topic":"Management attention to digital change and energy use","paper":{"cite":"Xi 2026","doi":"10.1016/j.techfore.2025.124519","journal":"Technological Forecasting and Social Change","ft50":false},"gap":"Context gap","theory":"Attention-based view","method":"Text analysis plus panel data","data":"Medium","maturity":"Emerging","saturation":"Low","r":{"n":4,"f":3,"d":3,"t":4,"j":4},"tip":"Combine annual report text with energy data"},{"id":"hc1","area":"Healthcare management","topic":"Acceptance of digital health tools in health and aged care","paper":{"cite":"Dondapati 2026","doi":"10.1097/hmr.0000000000000486","journal":"Health Care Management Review","ft50":false},"gap":"Context gap","theory":"UTAUT","method":"Survey of hospital staff","data":"Medium","maturity":"Growing","saturation":"Medium","r":{"n":3,"f":3,"d":3,"t":4,"j":3},"tip":"Hospital access needs approval letters; start early"},{"id":"ed1","area":"Education management","topic":"Generative AI adoption in business schools","paper":{"cite":"Yu 2026","doi":"10.1016/j.ijme.2025.101323","journal":"The International Journal of Management Education","ft50":false},"gap":"Context gap","theory":"Technology acceptance model","method":"Survey of faculty and students","data":"Easy","maturity":"Growing","saturation":"High","r":{"n":3,"f":5,"d":5,"t":4,"j":3},"tip":"Natural fit for your own course; ethics clear, access easy"},{"id":"ed2","area":"Education management","topic":"Teaching project management with generative AI","paper":{"cite":"Ruark and Biazzin 2025","doi":"10.1016/j.ijme.2025.101232","journal":"The International Journal of Management Education","ft50":false},"gap":"Method gap","theory":"Experiential learning","method":"Action research in class","data":"Easy","maturity":"Emerging","saturation":"Low","r":{"n":3,"f":5,"d":5,"t":4,"j":3},"tip":"Good for a first paper; plan the study design before the term starts"},{"id":"ib1","area":"International business","topic":"How multinationals respond to geopolitical tension and sanctions","paper":{"cite":"Sawant 2026","doi":"10.1057/s41267-026-00891-6","journal":"Journal of International Business Studies","ft50":true},"gap":"Context gap","theory":"Institutional theory","method":"Archival data or case studies","data":"Hard","maturity":"Growing","saturation":"Medium","r":{"n":4,"f":2,"d":2,"t":4,"j":5},"tip":"Indian firms and Russia sanctions is a live angle"},{"id":"tr1","area":"Tourism and hospitality","topic":"Generative AI in tourism: where the research is heading","paper":{"cite":"Li 2025","doi":"10.1016/j.tourman.2025.105179","journal":"Tourism Management","ft50":false},"gap":"Conceptual gap","theory":"Not needed","method":"Systematic review","data":"Easy","maturity":"Growing","saturation":"High","r":{"n":2,"f":5,"d":5,"t":2,"j":3},"tip":"Reviews are crowded; a narrow sub-question is needed"}]}};
+</script>
+<script>
+(function () {
+'use strict';
+const D = DATA;
+const STEPS = D.steps;
+const BYID = Object.fromEntries(STEPS.map(s => [s.id, s]));
+const KEY = 'topicTool.v1';
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- State ---------- */
+let storageOK = true;
+let saveTimer = null;
+function fresh() { return { v: 1, cur: 'start', ctx: { time: '3 to 4 years' }, st: {}, papers: [], card: {}, opts: { ctx: true, tool: 'any' } }; }
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { return Object.assign(fresh(), JSON.parse(raw)); }
+  } catch (e) { storageOK = false; }
+  return fresh();
+}
+let S = load();
+if (!BYID[S.cur]) S.cur = 'start';
+function setSaved(t) { const n = $('#savedNote'); if (n) n.textContent = t; }
+function flushSave() {
+  clearTimeout(saveTimer); saveTimer = null;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; setSaved('Saved in this browser'); }
+  catch (e) { storageOK = false; setSaved('Not saved here. Use Save or load.'); }
+}
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 200);
+}
+window.addEventListener('pagehide', () => { if (saveTimer) flushSave(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimer) flushSave(); });
+function stOf(id) {
+  const s = S.st[id] || (S.st[id] = {});
+  s.in = s.in || {}; s.dec = s.dec || {}; s.checks = s.checks || {};
+  s.cmp = s.cmp || { a: '', b: '' }; s.extra = s.extra || {};
+  s.out = s.out || [];
+  while (s.out.length < 2) s.out.push({ tool: '', text: '' });
+  return s;
+}
+
+/* ---------- Carry-forward ---------- */
+function resolve(path, depth) {
+  depth = depth || 0;
+  if (depth > 8) return '';
+  if (Array.isArray(path)) { for (const p of path) { const v = resolve(p, depth); if (v) return v; } return ''; }
+  const [a, b, c] = path.split('.');
+  if (a === 'ctx') return String(S.ctx[b] || '').trim();
+  if (!BYID[a]) return '';
+  if (b === 'dec') return String(stOf(a).dec[c] || '').trim();
+  if (b === 'in') return String(inputVal(a, c, depth + 1) || '').trim();
+  return '';
+}
+function inputVal(sid, key, depth) {
+  const step = BYID[sid];
+  const inp = (step.inputs || []).find(i => i.key === key);
+  if (!inp) return '';
+  const o = stOf(sid).in[key];
+  if (o !== undefined) return o;
+  const a = inp.auto ? resolve(inp.auto, depth || 0) : '';
+  return a || inp.default || '';
+}
+function autoVal(inp) { return inp.auto ? resolve(inp.auto) : ''; }
+function autoSource(inp) {
+  if (!inp.auto) return '';
+  const paths = Array.isArray(inp.auto) ? inp.auto : [inp.auto];
+  for (const p of paths) {
+    if (resolve(p)) { const a = p.split('.')[0]; return a === 'ctx' ? 'Start' : BYID[a].num; }
+  }
+  return '';
+}
+
+/* ---------- Prompt builder ---------- */
+function ctxBlock() {
+  const lines = ['MY RESEARCH CONTEXT'];
+  D.ctxFields.forEach(f => {
+    if (f.inPrompt === false) return;
+    const v = String(S.ctx[f.key] || '').trim();
+    if (v) lines.push('- ' + f.line + ': ' + v);
+  });
+  lines.push('- ' + D.ctxConstantLine);
+  return lines.join('\n');
+}
+function extraTokens(step) {
+  const t = {};
+  if (step.id === 'sB') {
+    const which = inputVal('sB', 'which') || 's1';
+    const o = stOf(which).out;
+    t.tool1 = o[0].tool || 'Tool 1';
+    t.tool2 = o[1].tool || 'Tool 2';
+    t.answer1 = o[0].text.trim();
+    t.answer2 = o[1].text.trim();
+  }
+  return t;
+}
+function labelFor(step, key) {
+  const inp = (step.inputs || []).find(i => i.key === key);
+  if (inp) return inp.label.replace(/\s*\(.*\)\s*$/, '');
+  if (step.id === 'sB') {
+    const which = inputVal('sB', 'which') || 's1';
+    const n = key === 'answer1' ? 'tool 1' : 'tool 2';
+    return 'paste ' + n + ' answer in ' + BYID[which].num;
+  }
+  return key;
+}
+function buildPrompt(step) {
+  let tpl = D.prompts[step.id] || '';
+  const vals = {};
+  (step.inputs || []).forEach(i => { vals[i.key] = String(inputVal(step.id, i.key) || '').trim(); });
+  Object.assign(vals, extraTokens(step));
+  tpl = tpl.replace(/\{\{\?(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, b) => (vals[k] ? b : ''));
+  const missing = [];
+  let text = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (k === 'ctx') return S.opts.ctx ? ctxBlock() : '';
+    const v = vals[k];
+    if (v) return v;
+    const lab = labelFor(step, k);
+    missing.push(lab);
+    return '\u0001[' + lab.toUpperCase() + ']\u0002';
+  });
+  if (S.opts.tool === 'perplexity') text += '\n\nUse web sources, show them, and I will open each one.';
+  text = text.replace(/^\s+/, '').replace(/\n{3,}/g, '\n\n');
+  const plain = text.replace(/[\u0001\u0002]/g, '');
+  const html = esc(text).replace(/\u0001/g, '<mark class="miss">').replace(/\u0002/g, '</mark>');
+  return { plain, html, missing };
+}
+
+/* ---------- Helpers ---------- */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e2) { return false; }
+  }
+}
+function download(name, text, type) {
+  try {
+    const b = new Blob([text], { type: type || 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  } catch (e) { toast('Download is not available here. Use Copy.'); }
+}
+function words(t) { const m = String(t).trim().match(/\S+/g); return m ? m.length : 0; }
+function num(x) { const n = parseFloat(x); return isNaN(n) ? null : n; }
+function today() { return new Date().toISOString().slice(0, 10); }
+function safeName() { return (String(S.ctx.name || 'scholar').replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '_') || 'scholar'); }
+
+/* ---------- Status ---------- */
+function status(id) {
+  const s = BYID[id];
+  if (id === 'start') return String(S.ctx.area || '').trim() ? 'done' : (S.ctx.name || S.ctx.background ? 'wip' : 'new');
+  if (id === 'card') { const k = Object.values(S.card).some(v => String(v).trim()); return S.card.guide && String(S.card.guide).trim() ? 'done' : (k ? 'wip' : 'new'); }
+  const st = stOf(id);
+  const decs = s.decisions || [];
+  const req = decs.filter(d => d.required);
+  const filled = d => String(st.dec[d.key] || '').trim();
+  if (req.length ? req.every(filled) : decs.some(filled)) return 'done';
+  const any = Object.keys(st.in).length || st.out.some(o => o.text.trim()) || decs.some(filled) ||
+    Object.values(st.checks).some(Boolean) || st.cmp.a || st.cmp.b ||
+    (id === 'sA' && S.papers.length);
+  return any ? 'wip' : 'new';
+}
+function missingRequired(step) {
+  const st = stOf(step.id);
+  return (step.decisions || []).filter(d => d.required && !String(st.dec[d.key] || '').trim()).map(d => d.label.replace(/\s*\(.*\)\s*$/, ''));
+}
+
+/* ---------- Sidebar, trail, progress ---------- */
+let navSig = '', trailSig = '';
+function renderNav(force) {
+  const sig = S.cur + '|' + STEPS.map(s => status(s.id)).join('');
+  if (!force && sig === navSig) return;
+  navSig = sig;
+  let h = '';
+  D.groups.forEach(g => {
+    h += `<div class="grp">${esc(g.title)}</div>`;
+    g.ids.forEach(id => {
+      const s = BYID[id]; const stt = status(id);
+      const tag = s.tag === 'optional' ? '<span class="pill">optional</span>' : s.tag === 'later' ? '<span class="pill later">later</span>' : '';
+      const sub = s.minutes ? `${esc(s.num)} · about ${s.minutes} min` : esc(s.num);
+      h += `<button type="button" class="nav-item${id === S.cur ? ' cur' : ''}" data-act="go" data-go="${id}" ${id === S.cur ? 'aria-current="step"' : ''}>
+        <span class="dot ${stt}" title="${stt === 'done' ? 'Done' : stt === 'wip' ? 'In progress' : 'Not started'}"></span>
+        <span class="t"><b>${esc(s.title)}</b><small>${sub}</small></span>${tag}</button>`;
+    });
+  });
+  $('#side').innerHTML = h;
+}
+function renderTrail(force) {
+  const items = D.trail.map(t => ({ t, v: resolve(t.path) }));
+  const sig = items.map(i => i.v).join('|');
+  if (!force && sig === trailSig) return;
+  trailSig = sig;
+  $('#trail').innerHTML = items.map((i, n) =>
+    (n ? '<span class="crumb-arrow" aria-hidden="true">›</span>' : '') +
+    `<button type="button" class="crumb ${i.v ? 'filled' : 'empty'}" data-act="go" data-go="${i.t.go}" title="${esc(i.v || 'Not chosen yet')}"><small>${esc(i.t.label)}</small><span>${esc(i.v || 'not chosen yet')}</span></button>`
+  ).join('');
+}
+function updateProgress() {
+  const done = D.core.filter(id => status(id) === 'done').length;
+  $('#progressText').textContent = `${done} of ${D.core.length} core steps done`;
+  $('#progressBar').style.width = Math.round(done / D.core.length * 100) + '%';
+}
+
+/* ---------- Navigation ---------- */
+const PREV = {};
+STEPS.forEach(s => { if (s.next && !PREV[s.next]) PREV[s.next] = s.id; });
+PREV.ex = 's1'; PREV.sB = 's8'; PREV.sC = 's8'; PREV.s6 = 'card'; PREV.start = null;
+function nextOf(s) { return s.next || (s.id === 'card' ? 's6' : null); }
+function go(id) {
+  if (!BYID[id]) return;
+  S.cur = id; save();
+  try { if (location.hash !== '#' + id) location.hash = id; } catch (e) { /* ignore */ }
+  render(true);
+  const m = $('#main'); m.scrollTop = 0; m.focus({ preventScroll: true });
+  $('#side').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+}
+
+/* ---------- Page HTML ---------- */
+function headHTML(step) {
+  const tag = step.tag === 'optional' ? '<span class="pill">optional</span>' : step.tag === 'later' ? '<span class="pill later">next session</span>' : '<span class="pill core">core</span>';
+  const time = step.minutes ? `<span class="pill time">about ${step.minutes} min in class</span>` : '';
+  let h = `<div class="phead"><span class="snum">${esc(step.num)}</span><div><h1>${esc(step.title)}</h1><div class="meta">${tag}${time}</div></div></div>`;
+  h += `<p class="purpose">${esc(step.purpose)}</p>`;
+  if (step.checkBefore) h += `<div class="callout"><b>Before you move on.</b> ${esc(step.checkBefore)}</div>`;
+  return h;
+}
+function fieldHTML(kind, sid, f, value, labelExtra) {
+  const id = `${kind}-${sid}-${f.key}`;
+  const lbl = `<label class="lbl" for="${id}">${esc(f.label)}${f.required ? ' <span class="req" title="Required">*</span>' : ''}${labelExtra || ''}</label>`;
+  let ctl;
+  if (f.type === 'textarea') {
+    ctl = `<textarea id="${id}" data-k="${kind}" data-key="${f.key}" rows="${f.rows || 3}">${esc(value)}</textarea>`;
+  } else if (f.type === 'select') {
+    const opts = (f.options || []).map(o => {
+      const v = typeof o === 'string' ? o : o.v; const l = typeof o === 'string' ? (o || 'Choose...') : o.l;
+      return `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(l)}</option>`;
+    }).join('');
+    ctl = `<select id="${id}" data-k="${kind}" data-key="${f.key}">${opts}</select>`;
+  } else {
+    ctl = `<input type="text" id="${id}" data-k="${kind}" data-key="${f.key}" value="${esc(value)}" placeholder="${esc(f.placeholder || '')}" autocomplete="off">`;
+  }
+  return `<div class="field${f.type === 'textarea' ? ' span' : ''}">${lbl}${ctl}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}</div>`;
+}
+function inputsHTML(step) {
+  return '<div class="fields two">' + step.inputs.map(i => {
+    const badge = `<span class="badge" id="bd-${step.id}-${i.key}" hidden></span>`;
+    return fieldHTML('in', step.id, Object.assign({}, i, i.short ? {} : {}), inputVal(step.id, i.key), badge);
+  }).join('') + '</div>';
+}
+function promptHTML(step) {
+  const hasCtx = (D.prompts[step.id] || '').includes('{{ctx}}');
+  return `<div class="ptool">
+    <button class="btn" type="button" data-act="copyprompt">Copy prompt</button>
+    ${hasCtx ? `<label><input type="checkbox" data-k="opt" data-key="ctx" ${S.opts.ctx ? 'checked' : ''}> Include my context</label>` : ''}
+    <label>Tool <select data-k="opt" data-key="tool" aria-label="Which tool will you paste into"><option value="any"${S.opts.tool === 'any' ? ' selected' : ''}>Any tool</option><option value="perplexity"${S.opts.tool === 'perplexity' ? ' selected' : ''}>Perplexity</option></select></label>
+    <span class="miss-chip" id="missChip"></span>
+    <button class="btn ghost sm" type="button" data-act="expand" id="expandBtn">Show all</button>
+  </div><pre class="prompt" id="promptPre" tabindex="0" aria-label="Prompt text"></pre>
+  <p class="hint">Paste it into two different AI tools. Red marks show things you still need to fill in above.</p>`;
+}
+function outputsHTML(step) {
+  const n = step.outputs; const st = stOf(step.id);
+  let h = `<div class="${n === 2 ? 'grid2' : ''}">`;
+  for (let i = 0; i < n; i++) {
+    const o = st.out[i];
+    const opts = ['<option value="">Which tool?</option>'].concat(D.tools.map(t => `<option${o.tool === t ? ' selected' : ''}>${esc(t)}</option>`)).join('');
+    h += `<div class="out"><div class="top-row"><label class="lbl" for="out-${step.id}-${i}">${n === 2 ? 'Tool ' + (i + 1) : esc(step.outputLabel || 'Paste the answer')}</label>
+      <select data-k="tool" data-i="${i}" aria-label="Tool ${i + 1} name">${opts}</select><span class="count" id="cnt-${i}"></span></div>
+      <textarea id="out-${step.id}-${i}" data-k="out" data-i="${i}" placeholder="Paste the full answer here">${esc(o.text)}</textarea></div>`;
+  }
+  return h + '</div>';
+}
+function compareHTML(step) {
+  const c = step.compare; const st = stOf(step.id);
+  return `<p class="hint">${esc(c.hint)}</p>
+  <div class="grid2">
+    <div class="field"><label class="lbl" for="cmpA">Tool 1: top items, one per line</label><textarea id="cmpA" data-k="cmp" data-key="a" rows="5">${esc(st.cmp.a)}</textarea></div>
+    <div class="field"><label class="lbl" for="cmpB">Tool 2: top items, one per line</label><textarea id="cmpB" data-k="cmp" data-key="b" rows="5">${esc(st.cmp.b)}</textarea></div>
+  </div><div id="cmpRes" aria-live="polite"></div>`;
+}
+function decisionsHTML(step) {
+  const st = stOf(step.id);
+  const fields = (step.decisions || []).map(d => fieldHTML('dec', step.id, d, st.dec[d.key] || '')).join('');
+  const sA = step.id === 'sA' ? '<div id="coveredNote"></div>' : '';
+  return `<div class="fields">${fields}</div>${sA}`;
+}
+function checksHTML(step) {
+  const st = stOf(step.id);
+  return (step.checks || []).map((c, i) => `<label class="chk"><input type="checkbox" data-k="chk" data-key="${i}" ${st.checks[i] ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('');
+}
+function navHTML(step) {
+  const prev = PREV[step.id] === undefined ? 'start' : PREV[step.id];
+  const next = nextOf(step);
+  let h = '<div class="navrow"><div class="missing-note" id="missNote"></div>';
+  if (prev) h += `<button class="btn secondary" type="button" data-act="go" data-go="${prev}">Back</button>`;
+  h += '<span class="sp"></span>';
+  if (step.skip) h += `<button class="btn ghost" type="button" data-act="go" data-go="${step.skip}">Skip to ${esc(BYID[step.skip].num)}</button>`;
+  if (next) h += `<button class="btn" type="button" id="nextBtn" data-act="go" data-go="${next}" data-label="${esc(BYID[next].num === 'Submit' ? 'Topic Card' : BYID[next].num + ': ' + BYID[next].title)}">Continue</button>`;
+  return h + '</div>';
+}
+function pageHTML(step) {
+  if (step.module === 'start') return startHTML(step);
+  if (step.module === 'card') return cardHTML(step);
+  if (step.module === 'samples') return samplesHTML(step);
+  let n = 0;
+  const sec = (title, body, aside) => `<section class="card"><h2><span class="n">${++n}</span>${title}${aside ? `<span class="aside">${aside}</span>` : ''}</h2>${body}</section>`;
+  let h = headHTML(step);
+  if (step.inputs && step.inputs.length) h += sec('Fill in what the prompt needs', inputsHTML(step), 'Carried from earlier steps');
+  if (D.prompts[step.id]) h += sec('Copy the prompt', promptHTML(step));
+  if (step.outputs) h += sec(step.outputs === 2 ? 'Paste what each tool gave you' : 'Paste what the tool gave you', outputsHTML(step));
+  if (step.compare) h += sec(esc(step.compare.title), compareHTML(step));
+  if (step.module === 'papers') h += sec('Log the real papers you checked', papersHTML());
+  if (step.module === 'scores') h += sec('Enter the scores each tool gave', scoresHTML());
+  h += sec('Your choice, carried to the next step', decisionsHTML(step));
+  if (step.checks) h += sec('Check before moving on', checksHTML(step));
+  if (step.module === 'scores') h += `<section class="card"><h2><span class="n">${++n}</span>Are you ready to meet your guide?</h2><div id="ready"></div></section>`;
+  return h + navHTML(step);
+}
+
+
+/* ---------- Sample topics ---------- */
+const SM = D.samples || { weights: {}, samples: [] };
+const SV = { area: '', q: '', min: 0, sort: 'score' };
+const RLAB = { n: 'Novelty', f: 'Feasibility', d: 'Data access', t: 'Theory fit', j: 'Journal appetite' };
+function ratingOf(x, k) { const o = S.sx && S.sx[x.id]; return o && o[k] ? +o[k] : x.r[k]; }
+function scoreOf(x) {
+  let a = 0; Object.keys(SM.weights).forEach(k => { a += SM.weights[k] * ratingOf(x, k); });
+  return Math.round((a - 1) / 4 * 100);
+}
+function bandOf(sc) { return sc >= 70 ? 'High' : sc >= 50 ? 'Medium' : 'Low'; }
+function doiLink(d) { return 'https://doi.org/' + d.replace(/\(/g, '%28').replace(/\)/g, '%29'); }
+function sampleText(x) {
+  const sc = scoreOf(x);
+  return `Sample topic: ${x.topic}\nArea: ${x.area}\nInspired by: ${x.paper.cite}, ${x.paper.journal} (https://doi.org/${x.paper.doi}) (not read in full)\nGap type: ${x.gap}\nTheory: ${x.theory}\nMethod: ${x.method}\nData access: ${x.data}\nField maturity: ${x.maturity}; saturation risk: ${x.saturation}\nPlanning score: ${sc} of 100 (${bandOf(sc)}), a planning index, not a measured probability`;
+}
+function sampleCard(x) {
+  const sc = scoreOf(x); const band = bandOf(sc).toLowerCase();
+  const rs = Object.keys(RLAB).map(k => `<label class="rt"><span>${RLAB[k]}</span><select data-k="sr" data-id="${x.id}" data-key="${k}" aria-label="${RLAB[k]} for ${esc(x.topic)}">${[1, 2, 3, 4, 5].map(v => `<option value="${v}"${ratingOf(x, k) === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('');
+  return `<article class="smp" id="smp-${x.id}">
+    <div class="smp-top"><div><span class="pill">${esc(x.area)}</span> <h3>${esc(x.topic)}</h3></div>
+    <div class="score ${band}" title="Planning index from the five ratings below"><b>${sc}</b><small>${bandOf(sc)}</small></div></div>
+    <p class="src">Inspired by <a href="${doiLink(x.paper.doi)}" target="_blank" rel="noopener noreferrer">${esc(x.paper.cite)}</a>, <i>${esc(x.paper.journal)}</i>${x.paper.ft50 ? ' <span class="pill core">FT50 journal</span>' : ''} <span class="nr">(not read in full)</span></p>
+    <dl class="facts"><div><dt>Gap type</dt><dd>${esc(x.gap)}</dd></div><div><dt>Theory</dt><dd>${esc(x.theory)}</dd></div><div><dt>Method</dt><dd>${esc(x.method)}</dd></div>
+    <div><dt>Data access</dt><dd>${esc(x.data)}</dd></div><div><dt>Field</dt><dd>${esc(x.maturity)}</dd></div><div><dt>Saturation risk</dt><dd>${esc(x.saturation)}</dd></div></dl>
+    <p class="tip"><b>Note.</b> ${esc(x.tip)}</p>
+    <div class="rates">${rs}</div>
+    <div class="smp-act"><button class="btn small" type="button" data-act="usesample" data-id="${x.id}">Use as my subdomain in Step 2</button><button class="btn secondary small" type="button" data-act="copysample" data-id="${x.id}">Copy details</button></div>
+  </article>`;
+}
+function sampleList() {
+  const q = SV.q.trim().toLowerCase();
+  const L = SM.samples.filter(x => (!SV.area || x.area === SV.area) && scoreOf(x) >= SV.min &&
+    (!q || (x.topic + ' ' + x.theory + ' ' + x.method + ' ' + x.paper.cite + ' ' + x.paper.journal).toLowerCase().includes(q)));
+  const ord = { Easy: 0, Medium: 1, Hard: 2 };
+  if (SV.sort === 'score') L.sort((a, b) => scoreOf(b) - scoreOf(a));
+  else if (SV.sort === 'data') L.sort((a, b) => ord[a.data] - ord[b.data] || scoreOf(b) - scoreOf(a));
+  else L.sort((a, b) => a.area.localeCompare(b.area) || scoreOf(b) - scoreOf(a));
+  return `<p class="count" id="smpCount" aria-live="polite">${L.length} of ${SM.samples.length} topics shown</p>` +
+    (L.length ? L.map(sampleCard).join('') : '<p class="muted">No topic matches. Clear a filter.</p>');
+}
+function samplesHTML(step) {
+  const areas = [...new Set(SM.samples.map(x => x.area))].sort();
+  const W = SM.weights;
+  return headHTML(step) + `
+  <section class="card"><h2><span class="n">1</span>Read this before you use the list</h2>
+    <ul class="plain">
+      <li><b>The score is a planning index, not a measured probability.</b> It is a judgment on five ratings from 1 to 5. No one can compute a true chance of publication from five numbers.</li>
+      <li>Index = (weighted average of the ratings minus 1) divided by 4, times 100. Weights: Novelty ${Math.round(W.n * 100)}%, Feasibility ${Math.round(W.f * 100)}%, Data access ${Math.round(W.d * 100)}%, Theory fit ${Math.round(W.t * 100)}%, Journal appetite ${Math.round(W.j * 100)}%. Bands: High 70 or more, Medium 50 to 69, Low below 50.</li>
+      <li>Change any rating with the drop-down. The score updates. Your own view of your data access and skills is worth more than the default.</li>
+      <li>Each paper is real; its DOI was checked against Crossref. The papers were sampled through Crossref, not through a full Scopus or Web of Science search, and were not read in full. Open the paper before you rely on it.</li>
+      <li>Journal quartiles change each year. Only FT50 membership is shown. Check the quartile in Scopus or on the journal page.</li>
+      <li>A sample topic is a starting point. Run it through Step 4 and the Reality check before you choose it.</li>
+    </ul></section>
+  <section class="card"><h2><span class="n">2</span>Browse and filter</h2>
+    <div class="filters">
+      <label class="lbl">Area<select data-k="sf" data-key="area"><option value="">All areas</option>${areas.map(a => `<option${SV.area === a ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      <label class="lbl">Search<input type="search" data-k="sf" data-key="q" value="${esc(SV.q)}" placeholder="theory, method, journal"></label>
+      <label class="lbl">Minimum score<select data-k="sf" data-key="min">${[0, 50, 60, 70].map(v => `<option value="${v}"${SV.min === v ? ' selected' : ''}>${v === 0 ? 'Any' : v + ' or more'}</option>`).join('')}</select></label>
+      <label class="lbl">Sort by<select data-k="sf" data-key="sort"><option value="score"${SV.sort === 'score' ? ' selected' : ''}>Score, high to low</option><option value="data"${SV.sort === 'data' ? ' selected' : ''}>Easiest data first</option><option value="area"${SV.sort === 'area' ? ' selected' : ''}>Area</option></select></label>
+    </div>
+    <div id="smpList">${sampleList()}</div></section>` + navHTML(step);
+}
+function updateSamples() { const el = $('#smpList'); if (el) el.innerHTML = sampleList(); }
+
+/* ---------- Start page ---------- */
+function startHTML(step) {
+  const f = D.ctxFields.map(c => fieldHTML('ctx', 'ctx', c, S.ctx[c.key] || '')).join('');
+  const plan = [
+    ['Opening: what is a good topic', 'Warm-up', 10], ['Candidate domains and PARTS', 'Before Step 1', 30],
+    ['Step 1: Map the domain', 'Step 1', 30], ['Break', '', 10], ['Step 2: Narrow to emerging areas', 'Step 2', 20],
+    ['Gap and research question', 'Steps 4 and 5', 30], ['Reality check with real papers', 'Check', 25],
+    ['Score the topic', 'Step 8', 15], ['Close and homework', 'Topic Card', 10]
+  ];
+  return headHTML(step.id === 'start' ? Object.assign({}, step, { checkBefore: '' }) : step) + `
+  <section class="card"><h2><span class="n">1</span>How this tool works</h2>
+    <ol class="howto">
+      <li><span>Each step builds a prompt for you. Copy it into <b>two different AI tools</b>.</span></li>
+      <li><span>Paste each tool's answer into the boxes. The tool keeps them.</span></li>
+      <li><span>Choose ONE item and write it in "Your choice". That choice appears in the next step by itself.</span></li>
+      <li><span>Check against real papers, then score the topic. A score is not proof.</span></li>
+      <li><span>At the end, copy your Topic Card for your guide.</span></li>
+    </ol></section>
+  <section class="card"><h2><span class="n">2</span>Your research context<span class="aside">Fill once. Used in every prompt.</span></h2>
+    <div class="fields two">${f}</div>
+    <p class="hint">The more real details you give (your job, your region, the data you can reach), the more useful the AI's advice on feasibility will be.</p></section>
+  <section class="card"><h2><span class="n">3</span>Paste this once at the start of each new chat</h2>
+    <div class="ptool"><button class="btn" type="button" data-act="copysetup">Copy setup rules</button><span class="hint">It tells the AI not to invent sources and to be critical.</span></div>
+    <pre class="prompt" id="setupPre" tabindex="0">${esc(D.prompts.setup)}</pre></section>
+  <section class="card"><h2><span class="n">4</span>Today's plan, 3 hours</h2>
+    <div class="table-wrap"><table class="plan"><thead><tr><th>Block</th><th>Where</th><th>Minutes</th></tr></thead><tbody>${plan.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint">Use two AI tools in every step. Free versions are enough. Keep one chat per tool for the whole session. Using Perplexity? Choose it in the prompt box so the tool asks for sources.</p></section>
+  <div class="navrow"><div class="missing-note" id="missNote"></div><span class="sp"></span><button class="btn" type="button" data-act="go" data-go="s1">Continue to Step 1: Map the domain</button></div>`;
+}
+
+/* ---------- Papers ---------- */
+function verified() { return S.papers.filter(p => p.exists === 'Yes' && String(p.why || '').trim()).length; }
+function papersHTML() {
+  return `<p class="hint">One card per paper. A paper counts as verified when you opened it, confirmed it exists, and wrote why it does not cover your gap.</p>
+  <div class="meter"><b id="m5t"></b><span class="m-bar"><span id="m5"></span></span></div>
+  <div class="meter"><b id="m15t"></b><span class="m-bar"><span id="m15"></span></span></div>
+  <div id="paperList">${paperListHTML()}</div>
+  <button class="btn secondary" type="button" data-act="addpaper">Add a paper</button>`;
+}
+function paperListHTML() {
+  if (!S.papers.length) return '<p class="muted">No papers yet. Search in Google Scholar, Elicit or Scopus, then add each paper you open.</p>';
+  return S.papers.map((p, i) => {
+    const f = (key, label, cls, ph, tag) => `<div class="field ${cls || ''}"><label class="lbl" for="p${i}${key}">${label}</label>${tag === 'ta' ? `<textarea id="p${i}${key}" rows="2" data-k="paper" data-i="${i}" data-key="${key}">${esc(p[key] || '')}</textarea>` : `<input type="text" id="p${i}${key}" data-k="paper" data-i="${i}" data-key="${key}" value="${esc(p[key] || '')}" placeholder="${esc(ph || '')}">`}</div>`;
+    const ok = p.exists === 'Yes' && String(p.why || '').trim();
+    return `<div class="paper"><div class="ph"><b>Paper ${i + 1}</b><span class="pill${ok ? ' core' : ''} ok-tag" data-okpaper="${i}">${ok ? 'verified' : 'not verified yet'}</span><button type="button" class="btn danger sm" data-act="delpaper" data-i="${i}">Remove</button></div>
+    <div class="pgrid">
+      ${f('title', 'Title', '', 'Exact title from the paper')}${f('year', 'Year', '', '2024')}${f('journal', 'Journal', '', '')}
+      <div class="field"><label class="lbl" for="p${i}exists">Did you open it and confirm it exists?</label><select id="p${i}exists" data-k="paper" data-i="${i}" data-key="exists">${['', 'Yes', 'No', 'Not yet'].map(o => `<option value="${o}"${p.exists === o ? ' selected' : ''}>${o || 'Choose...'}</option>`).join('')}</select></div>
+      ${f('link', 'DOI or link', 'span2', 'https://doi.org/...')}
+      ${f('closest', 'Closest claim to my gap', 'span2', '', 'ta')}
+      ${f('why', 'Why it does NOT cover my gap', 'full', '', 'ta')}
+    </div></div>`;
+  }).join('');
+}
+function updateMeters() {
+  const v = verified();
+  const a = $('#m5'); if (!a) return;
+  a.style.width = Math.min(100, v / 5 * 100) + '%';
+  $('#m15').style.width = Math.min(100, v / 15 * 100) + '%';
+  $('#m5t').textContent = `Class goal: ${Math.min(v, 5)} of 5`;
+  $('#m15t').textContent = `Before your guide: ${Math.min(v, 15)} of 15`;
+  $$('[data-okpaper]').forEach(el => {
+    const p = S.papers[+el.dataset.okpaper]; const ok = p && p.exists === 'Yes' && String(p.why || '').trim();
+    el.textContent = ok ? 'verified' : 'not verified yet'; el.classList.toggle('core', !!ok);
+  });
+}
+
+/* ---------- Scores ---------- */
+const CRIT = [['nov', 'Novelty'], ['fea', 'Feasibility'], ['dat', 'Data availability'], ['ind', 'Industry relevance'], ['pub', 'Publication potential'], ['all', 'Overall']];
+function scoresHTML() {
+  const sc = stOf('s8').extra.scores || {};
+  const cell = (t, k) => `<td data-cell="${t}${k}"><input type="number" min="0" max="10" step="0.5" inputmode="decimal" id="sc-${t}-${k}" data-k="score" data-t="${t}" data-key="${k}" value="${esc(((sc['t' + t] || {})[k]) == null ? '' : sc['t' + t][k])}" aria-label="${t === 1 ? 'Tool 1' : 'Tool 2'} ${k}"></td>`;
+  return `<p class="hint">Copy each tool's score out of 10 for each criterion. Leave blank what the tool did not give.</p>
+  <div class="table-wrap"><table class="scores"><thead><tr><th>Criterion</th><th id="sh1">Tool 1</th><th id="sh2">Tool 2</th><th>Gap between tools</th></tr></thead><tbody>
+  ${CRIT.map(([k, l]) => `<tr><td>${l}</td>${cell(1, k)}${cell(2, k)}<td class="diff" id="df-${k}">-</td></tr>`).join('')}
+  </tbody></table></div><div id="scoreSum" aria-live="polite"></div>`;
+}
+function updateScores() {
+  if (!$('#scoreSum')) return;
+  const sc = stOf('s8').extra.scores || {};
+  const t1 = sc.t1 || {}, t2 = sc.t2 || {};
+  const o = stOf('s8').out;
+  $('#sh1').textContent = 'Tool 1' + (o[0].tool ? ' (' + o[0].tool + ')' : '');
+  $('#sh2').textContent = 'Tool 2' + (o[1].tool ? ' (' + o[1].tool + ')' : '');
+  const far = [];
+  CRIT.forEach(([k, l]) => {
+    const a = num(t1[k]), b = num(t2[k]); const d = $('#df-' + k);
+    ['1', '2'].forEach(t => { const c = $(`[data-cell="${t}${k}"]`); const v = num((sc['t' + t] || {})[k]); if (c) c.classList.toggle('hi', v != null && v >= 8); });
+    if (a != null && b != null) { const diff = Math.abs(a - b); d.textContent = diff.toFixed(1).replace('.0', ''); d.classList.toggle('bad', diff > 2); if (diff > 2) far.push(l); }
+    else { d.textContent = '-'; d.classList.remove('bad'); }
+  });
+  const lines = [];
+  const hi = CRIT.filter(([k]) => [t1[k], t2[k]].some(v => num(v) != null && num(v) >= 8)).map(c => c[1]);
+  if (hi.length) lines.push(['warn', 'A score of 8 or more (' + hi.join(', ') + ') is not a pass. It still needs real papers and your guide.']);
+  if (far.length) lines.push(['warn', 'The tools differ by more than 2 points on: ' + far.join(', ') + '. Read both reasons and decide which one is right.']);
+  const o1 = num(t1.all), o2 = num(t2.all);
+  if (o1 != null && o2 != null) lines.push(['ok', `Overall: Tool 1 gave ${o1}, Tool 2 gave ${o2}. Average ${((o1 + o2) / 2).toFixed(1)}. Most first drafts deserve 4 to 6.`]);
+  else lines.push(['todo', 'Enter the overall score from both tools.']);
+  $('#scoreSum').innerHTML = lines.map(l => sumLine(l[0], l[1])).join('');
+}
+function sumLine(s, t) { return `<div class="sumline"><b class="g ${s}">${s === 'ok' ? '✓' : s === 'warn' ? '!' : '○'}</b><span>${esc(t)}</span></div>`; }
+
+/* ---------- Readiness ---------- */
+function readiness() {
+  const L = [];
+  const chosen = [resolve('s1.dec.domain'), resolve('s2.dec.subdomain'), resolve('s4.dec.gap'), resolve('s5.dec.rq')].filter(Boolean).length;
+  L.push([chosen === 4 ? 'ok' : chosen ? 'warn' : 'todo', `Domain, subdomain, gap and question chosen (${chosen} of 4)`]);
+  const v = verified();
+  L.push([v >= 15 ? 'ok' : v ? 'warn' : 'todo', `Real papers verified: ${v} (class goal 5, guide meeting goal 15)`]);
+  const vd = resolve('sA.dec.verdict');
+  L.push([!vd ? 'todo' : vd === 'Gap is still open' ? 'ok' : 'warn', 'Reality check result: ' + (vd || 'not recorded yet')]);
+  const sc = stOf('s8').extra.scores || {};
+  const o1 = num((sc.t1 || {}).all), o2 = num((sc.t2 || {}).all);
+  L.push([o1 != null && o2 != null ? 'ok' : (o1 != null || o2 != null) ? 'warn' : 'todo', 'Topic scored by two tools']);
+  if (o1 != null && o2 != null) {
+    const d = Math.abs(o1 - o2);
+    L.push([d <= 2 ? 'ok' : 'warn', d <= 2 ? 'The two overall scores are within 2 points' : `The two overall scores differ by ${d} points. Read both reasons`]);
+    if (Math.max(o1, o2) >= 8) L.push(['warn', 'A score of 8 or more is not a pass. Real papers and your guide decide.']);
+  }
+  const g = String(S.card.guide || '').trim();
+  L.push([g ? 'ok' : 'todo', g ? 'Your guide has given a first reaction' : 'Your guide has not seen it yet. Until then it is a draft, not a chosen topic.']);
+  return L;
+}
+function updateReady() { const r = $('#ready'); if (r) r.innerHTML = readiness().map(l => sumLine(l[0], l[1])).join(''); }
+
+/* ---------- Compare lists ---------- */
+const STOP = new Set('a an and the of in on for to with by at from as is are or vs'.split(' '));
+function items(text) {
+  return String(text || '').split(/\n+/).map(s => s.replace(/\*\*/g, '').replace(/^[\s>#\-*•\d.)(:]+/, '').trim()).filter(s => s.length > 2).slice(0, 10).map(s => s.length > 160 ? s.slice(0, 157) + '...' : s);
+}
+function toks(s) { return new Set(s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w))); }
+function sim(a, b) {
+  const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0;
+  let i = 0; A.forEach(w => { if (B.has(w)) i++; });
+  const m = Math.min(A.size, B.size);
+  if (m > 1 && i < 2) return 0;
+  return i / m;
+}
+let chipVals = [];
+function updateCompare() {
+  const res = $('#cmpRes'); if (!res) return;
+  const step = BYID[S.cur]; const st = stOf(step.id);
+  const A = items(st.cmp.a), B = items(st.cmp.b);
+  chipVals = [];
+  if (!A.length && !B.length) { res.innerHTML = '<p class="hint">Paste the top items from each tool to see where they agree.</p>'; return; }
+  const usedB = new Set(); const both = []; const onlyA = [];
+  A.forEach(a => {
+    let best = -1, bs = 0;
+    B.forEach((b, j) => { if (usedB.has(j)) return; const s = sim(a, b); if (s > bs) { bs = s; best = j; } });
+    if (best >= 0 && bs >= 0.6) { usedB.add(best); both.push(a); } else onlyA.push(a);
+  });
+  const onlyB = B.filter((b, j) => !usedB.has(j));
+  const cur = String(st.dec[step.compare.target] || '').trim();
+  const chip = (t, cls) => { const i = chipVals.push(t) - 1; return `<button type="button" class="chip ${cls}${t === cur ? ' sel' : ''}" data-act="pick" data-i="${i}">${esc(t)}</button>`; };
+  let h = `<p><b>${both.length}</b> of ${Math.max(A.length, B.length)} items appear in both lists. Items in both are stronger leads. Click one to use it as your choice below. You can still edit it.</p>`;
+  if (both.length) h += `<div class="chips">${both.map(t => chip(t, 'both')).join('')}</div>`;
+  if (onlyA.length) h += `<div class="hint">Only tool 1</div><div class="chips">${onlyA.map(t => chip(t, '')).join('')}</div>`;
+  if (onlyB.length) h += `<div class="hint">Only tool 2</div><div class="chips">${onlyB.map(t => chip(t, '')).join('')}</div>`;
+  h += '<div class="legend"><span><i class="f"></i>in both lists</span><span><i></i>in one list only</span></div>';
+  res.innerHTML = h;
+}
+
+/* ---------- Topic Card ---------- */
+function papersText() {
+  const ok = S.papers.filter(p => p.exists === 'Yes' && String(p.why || '').trim());
+  if (!ok.length) return '';
+  return ok.map((p, i) => `${i + 1}. ${p.title || '(no title)'}${p.year ? ' (' + p.year + ')' : ''}${p.journal ? ', ' + p.journal : ''}${p.link ? '. ' + p.link : ''}\n   Why it does not cover my gap: ${p.why}`).join('\n') + `\n(${ok.length} verified)`;
+}
+function cardBlocks() {
+  const obj = [resolve('s6.dec.general') ? 'Objective: ' + resolve('s6.dec.general') : '', resolve('s6.dec.specific')].filter(Boolean).join('\n');
+  const rq = [resolve('s5.dec.rq'), obj].filter(Boolean).join('\n\n');
+  const fw = [resolve('s7.dec.framework'), resolve('s7.dec.hypotheses')].filter(Boolean).join('\n\n');
+  const guide = [S.card.guideName ? 'Guide: ' + S.card.guideName : '', S.card.guideDate ? 'Date: ' + S.card.guideDate : '', String(S.card.guide || '').trim()].filter(Boolean).join('\n');
+  return [
+    ['1. Final topic title', resolve(['s8.dec.finalTitle', 's4.dec.title'])],
+    ['2. Research gap statement', resolve('s4.dec.gap')],
+    ['3. Primary research question and objectives', rq],
+    ['4. Conceptual framework', fw],
+    ['5. Methodology sketch', String(S.card.method || '').trim()],
+    ['6. Verified papers', papersText()],
+    ['7. Your guide\'s first reaction', guide]
+  ];
+}
+function cardFullText() {
+  const sc = stOf('s8').extra.scores || {};
+  const o1 = num((sc.t1 || {}).all), o2 = num((sc.t2 || {}).all);
+  const head = [`TOPIC CARD`, S.ctx.name ? 'Scholar: ' + S.ctx.name : '', 'Date: ' + today(),
+    resolve('ctx.area') ? 'Broad area: ' + resolve('ctx.area') : '', resolve('s1.dec.domain') ? 'Domain: ' + resolve('s1.dec.domain') : '',
+    resolve('s2.dec.subdomain') ? 'Subdomain: ' + resolve('s2.dec.subdomain') : ''].filter(Boolean).join('\n');
+  const body = cardBlocks().map(b => `${b[0]}\n${b[1] || '(not filled yet)'}`).join('\n\n');
+  const score = (o1 != null || o2 != null) ? `\n\nAI scores (estimates, not proof): tool 1 ${o1 == null ? '-' : o1}, tool 2 ${o2 == null ? '-' : o2}` : '';
+  return head + '\n\n' + body + score + '\n';
+}
+function cardHTML(step) {
+  const fact = (l, v) => `<div class="fact"><small>${l}</small>${esc(v || 'not chosen yet')}</div>`;
+  return headHTML(step) + `
+  <section class="card"><h2><span class="n">1</span>Your topic at a glance</h2>
+    <div class="facts">${fact('Scholar', S.ctx.name)}${fact('Domain', resolve('s1.dec.domain'))}${fact('Subdomain', resolve('s2.dec.subdomain'))}${fact('Working title', resolve(['s8.dec.finalTitle', 's4.dec.title']))}</div></section>
+  <section class="card"><h2><span class="n">2</span>Add the last details</h2><div class="fields">
+    ${fieldHTML('card', 'card', { key: 'method', label: 'Methodology sketch (half a page): what data, from whom, is it feasible, does your guide know this method?', type: 'textarea', rows: 5 }, S.card.method || '')}
+    <div class="fields two">${fieldHTML('card', 'card', { key: 'guideName', label: 'Guide name', type: 'text' }, S.card.guideName || '')}${fieldHTML('card', 'card', { key: 'guideDate', label: 'Date you met or wrote to your guide', type: 'text', placeholder: 'for example, 18 Dec' }, S.card.guideDate || '')}</div>
+    ${fieldHTML('card', 'card', { key: 'guide', label: 'One line on your guide\'s first reaction', type: 'textarea', rows: 2 }, S.card.guide || '')}
+  </div></section>
+  <section class="card printme"><h2><span class="n">3</span>Copy each block into your submission<span class="aside">Blocks match your submission form</span></h2>
+    <div class="row wrap"><button class="btn" type="button" data-act="copycard">Copy the whole card</button>
+    ${framed ? '' : '<button class="btn secondary" type="button" data-act="dlcard">Download as text file</button><button class="btn secondary" type="button" data-act="print">Print or save as PDF</button>'}
+    <button class="btn secondary" type="button" data-act="save">Save or load session</button></div>
+    <div id="blocks"></div></section>
+  <section class="card"><h2><span class="n">4</span>Are you ready to meet your guide?</h2><div id="ready"></div></section>
+  <div class="navrow"><div class="missing-note"></div><button class="btn secondary" type="button" data-act="go" data-go="s8">Back</button><span class="sp"></span><button class="btn ghost" type="button" data-act="go" data-go="s6">Next session: Step 6</button></div>`;
+}
+function updateBlocks() {
+  const b = $('#blocks'); if (!b) return;
+  b.innerHTML = cardBlocks().map((x, i) => `<div class="blk"><div class="blk-h"><b>${esc(x[0])}</b><button class="btn sm" type="button" data-act="copyblk" data-i="${i}">Copy</button></div><pre class="${x[1] ? '' : 'empty'}">${esc(x[1] || 'Not filled yet')}</pre></div>`).join('');
+}
+
+/* ---------- Derived updates ---------- */
+function updateBadges() {
+  const step = BYID[S.cur];
+  (step.inputs || []).forEach(inp => {
+    const b = $(`#bd-${step.id}-${inp.key}`); if (!b) return;
+    if (!inp.auto) { b.hidden = true; return; }
+    const a = autoVal(inp), o = stOf(step.id).in[inp.key];
+    if (!a) { b.hidden = true; return; }
+    b.hidden = false;
+    b.innerHTML = (o === undefined || o === a) ? 'carried from ' + esc(autoSource(inp)) : 'edited <button type="button" data-act="usecarried" data-key="' + esc(inp.key) + '">use carried value</button>';
+  });
+}
+function updatePrompt() {
+  const step = BYID[S.cur]; const pre = $('#promptPre'); if (!pre || !D.prompts[step.id]) return;
+  const p = buildPrompt(step); updatePrompt.last = p.plain;
+  pre.innerHTML = p.html;
+  const c = $('#missChip');
+  if (c) { c.textContent = p.missing.length ? p.missing.length + ' to fill in' : 'ready to copy'; c.classList.toggle('ok', !p.missing.length); }
+}
+function updateCounts() {
+  const step = BYID[S.cur]; const st = stOf(step.id);
+  for (let i = 0; i < 2; i++) { const c = $('#cnt-' + i); if (c) c.textContent = words(st.out[i].text) ? words(st.out[i].text) + ' words' : ''; }
+}
+function updateNote() {
+  const step = BYID[S.cur]; const note = $('#missNote'); const btn = $('#nextBtn');
+  const miss = missingRequired(step);
+  if (note) note.textContent = miss.length ? 'Still to fill in (marked *): ' + miss.join(', ') + '.' : '';
+  if (btn) btn.textContent = (miss.length ? 'Continue anyway to ' : 'Continue to ') + btn.dataset.label;
+  const cv = $('#coveredNote');
+  if (cv) {
+    const v = stOf('sA').dec.verdict;
+    cv.innerHTML = v === 'Gap is already covered' ? '<div class="callout warn"><b>Your gap is already covered.</b> That is a useful result. Go back to Step 4 and pick another gap from the AI\'s list, or change the angle. <button class="btn sm" type="button" data-act="go" data-go="s4">Back to Step 4</button></div>' :
+      v === 'Gap is partly covered' ? '<div class="callout"><b>Partly covered.</b> Name exactly which part is still open, and rewrite your gap to that part only.</div>' : '';
+  }
+}
+function refresh() {
+  updateBadges(); updatePrompt(); updateCounts(); updateCompare(); updateScores(); updateMeters(); updateReady(); updateBlocks(); updateNote();
+  renderNav(); renderTrail(); updateProgress();
+}
+function render(force) {
+  renderNav(true); renderTrail(true);
+  $('#main').innerHTML = '<div class="page">' + pageHTML(BYID[S.cur]) + '</div>';
+  refresh();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('input', e => {
+  const t = e.target; const k = t.dataset && t.dataset.k; if (!k) return;
+  const st = stOf(S.cur);
+  switch (k) {
+    case 'ctx': S.ctx[t.dataset.key] = t.value; break;
+    case 'in': st.in[t.dataset.key] = t.value; break;
+    case 'dec': st.dec[t.dataset.key] = t.value; break;
+    case 'tool': st.out[+t.dataset.i].tool = t.value; break;
+    case 'out': st.out[+t.dataset.i].text = t.value; break;
+    case 'cmp': st.cmp[t.dataset.key] = t.value; break;
+    case 'sf': SV[t.dataset.key] = t.dataset.key === 'min' ? +t.value : t.value; updateSamples(); return;
+    case 'sr': { S.sx = S.sx || {}; (S.sx[t.dataset.id] = S.sx[t.dataset.id] || {})[t.dataset.key] = +t.value; const card = t.closest('.smp'); const x = SM.samples.find(z => z.id === t.dataset.id); const sc = scoreOf(x); const box = $('.score', card); box.className = 'score ' + bandOf(sc).toLowerCase(); box.innerHTML = `<b>${sc}</b><small>${bandOf(sc)}</small>`; break; }
+    case 'chk': st.checks[t.dataset.key] = t.checked; break;
+    case 'score': { const sc = (st.extra.scores = st.extra.scores || {}); const tt = 't' + t.dataset.t; (sc[tt] = sc[tt] || {})[t.dataset.key] = t.value; break; }
+    case 'paper': S.papers[+t.dataset.i][t.dataset.key] = t.value; break;
+    case 'card': S.card[t.dataset.key] = t.value; break;
+    case 'opt': if (t.dataset.key === 'ctx') S.opts.ctx = t.checked; else S.opts.tool = t.value; break;
+  }
+  save(); refresh();
+});
+function armed(btn, label) {
+  if (btn.classList.contains('armed')) return true;
+  btn.classList.add('armed'); btn._old = btn.textContent; btn.textContent = label;
+  setTimeout(() => { btn.classList.remove('armed'); if (btn._old) btn.textContent = btn._old; }, 3000);
+  return false;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act; const step = BYID[S.cur]; const st = stOf(S.cur);
+  switch (a) {
+    case 'go': go(b.dataset.go); break;
+    case 'copyprompt': toast((await copyText(updatePrompt.last || '')) ? 'Prompt copied' : 'Copy failed. Select the text and copy it.'); break;
+    case 'copysetup': toast((await copyText(D.prompts.setup)) ? 'Setup rules copied' : 'Copy failed. Select the text and copy it.'); break;
+    case 'expand': { const p = $('#promptPre'); p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'Show less' : 'Show all'; break; }
+    case 'usecarried': { delete st.in[b.dataset.key]; const el = $(`#in-${S.cur}-${b.dataset.key}`); const inp = step.inputs.find(i => i.key === b.dataset.key); if (el) el.value = inputVal(S.cur, inp.key); save(); refresh(); break; }
+    case 'pick': { const v = chipVals[+b.dataset.i]; const key = step.compare.target; st.dec[key] = v; const el = $(`#dec-${S.cur}-${key}`); if (el) el.value = v; save(); refresh(); toast('Added to your choice below'); break; }
+    case 'addpaper': S.papers.push({ title: '', year: '', journal: '', exists: '', link: '', closest: '', why: '' }); $('#paperList').innerHTML = paperListHTML(); save(); refresh(); break;
+    case 'delpaper': if (armed(b, 'Click again to remove')) { S.papers.splice(+b.dataset.i, 1); $('#paperList').innerHTML = paperListHTML(); save(); refresh(); } break;
+    case 'copyblk': { const x = cardBlocks()[+b.dataset.i]; toast((await copyText(x[1] || '')) ? 'Copied: ' + x[0] : 'Copy failed'); break; }
+    case 'copycard': toast((await copyText(cardFullText())) ? 'Topic Card copied' : 'Copy failed'); break;
+    case 'dlcard': download(`Topic_Card_${safeName()}_${today()}.txt`, cardFullText()); break;
+    case 'print': try { window.print(); } catch (err) { toast('Printing is not available here. Use Copy.'); } break;
+    case 'usesample': { const x = SM.samples.find(z => z.id === b.dataset.id); stOf('s2').dec.subdomain = x.topic; save(); toast('Added as your subdomain in Step 2. You can edit it there.'); break; }
+    case 'copysample': { const x = SM.samples.find(z => z.id === b.dataset.id); toast((await copyText(sampleText(x))) ? 'Topic details copied' : 'Copy failed. Select the text and copy it.'); break; }
+    case 'save': openModal(); break;
+  }
+});
+
+/* ---------- Save / load modal ---------- */
+function openModal() {
+  $('#sessionText').value = JSON.stringify(S, null, 1);
+  $('#sessMsg').textContent = ''; $('#modal').hidden = false;
+  $('#sessDownload').hidden = framed;
+  $('#modalClose').focus();
+}
+function closeModal() { $('#modal').hidden = true; }
+function loadFromText(txt) {
+  try {
+    const o = JSON.parse(txt);
+    if (!o || typeof o !== 'object' || !o.st || !o.ctx) throw new Error('bad');
+    S = Object.assign(fresh(), o); if (!BYID[S.cur]) S.cur = 'start';
+    save(); render(true); $('#sessMsg').textContent = 'Session loaded.'; closeModal(); toast('Session loaded');
+  } catch (err) { $('#sessMsg').textContent = 'That text is not a saved session. Paste the full text you copied earlier.'; }
+}
+$('#saveBtn').addEventListener('click', openModal);
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+$('#sessCopy').addEventListener('click', async () => { $('#sessMsg').textContent = (await copyText($('#sessionText').value)) ? 'Copied. Keep this text safe.' : 'Copy failed. Select the text and copy it.'; });
+$('#sessDownload').addEventListener('click', () => download(`Topic_Session_${safeName()}_${today()}.json`, $('#sessionText').value, 'application/json'));
+$('#sessLoad').addEventListener('click', () => loadFromText($('#sessionText').value));
+$('#sessFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => loadFromText(String(r.result)); r.readAsText(f);
+});
+$('#sessReset').addEventListener('click', e => {
+  if (armed(e.target, 'Click again to clear everything')) { S = fresh(); save(); render(true); $('#sessMsg').textContent = ''; closeModal(); toast('New session started'); }
+});
+
+/* ---------- Top bar ---------- */
+$('#menuBtn').addEventListener('click', () => { const o = $('#side').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
+function fsLabel() { const on = !!document.fullscreenElement; $('#fsBtn').textContent = on ? 'Exit fullscreen' : 'Fullscreen'; $('#fsBtn').setAttribute('aria-pressed', String(on)); }
+$('#fsBtn').addEventListener('click', () => {
+  try {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else {
+      const p = document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => toast('Fullscreen is blocked here. Press F11 in your browser.'));
+    }
+  } catch (err) { toast('Fullscreen is not available here. Press F11 in your browser.'); }
+});
+document.addEventListener('fullscreenchange', fsLabel);
+window.addEventListener('hashchange', () => { const id = location.hash.replace('#', ''); if (BYID[id] && id !== S.cur) go(id); });
+
+/* ---------- Start ---------- */
+(function init() {
+  const h = (location.hash || '').replace('#', '');
+  if (BYID[h]) S.cur = h;
+  setSaved(storageOK ? 'Autosave on' : 'Not saved here. Use Save or load.');
+  render(true);
+})();
+})();
+
+</script>
+</body>
+</html>

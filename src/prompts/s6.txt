@@ -1,0 +1,21 @@
+{{ctx}}
+
+ROLE
+Act as an experienced PhD supervisor and senior management researcher.
+
+RESEARCH QUESTION
+{{rq}}
+
+TASK
+Turn this question into a clear PhD structure. Use only what can reasonably come from the question. Do not add objectives, variables, theories or implications that the question does not support.
+
+OUTPUT
+1. One general objective.
+2. Three to five specific objectives. Each must be clear, measurable, feasible in a PhD and linked to the question. Start each with an action verb (identify, explore, examine, assess, analyse, develop, test, evaluate).
+3. Expected contributions: theoretical (which theory it extends, refines, combines or challenges), methodological, contextual, practical.
+4. Practical implications for managers, organisations, policy makers, or others.
+5. An alignment table:
+| Research question | General objective | Specific objectives | Expected contribution | Practical implication |
+6. A check: does each objective answer part of the question, and does each contribution come from an objective? Flag any that do not.
+
+RULES: Do not invent sources. Be critical. Plain English.

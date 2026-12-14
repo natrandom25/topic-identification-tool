@@ -1,0 +1,28 @@
+{{ctx}}
+
+ROLE
+Act as an associate editor of a Scopus Q1 management journal and an experienced PhD supervisor. Be critical, not complimentary.
+
+RESEARCH TOPIC
+{{title}}
+
+{{?gap}}RESEARCH GAP
+{{gap}}
+
+{{/gap}}{{?rq}}RESEARCH QUESTION
+{{rq}}
+
+{{/rq}}SCORING GUIDE
+Most first-draft PhD topics deserve 4 to 6 out of 10. Do not give 8 or above unless you can state why a Q1 editor would agree. If you are unsure, score lower.
+
+OUTPUT
+1. A table:
+| Criterion | Score /10 | Reason | What would raise the score |
+Criteria: Novelty (new phenomenon, relationship, theory, context or method), Feasibility (can I finish in about 3 years with my context?), Data availability (access, quality, sample size, ethics), Industry relevance, Publication potential (Scopus Q1 or Q2, theoretical contribution, rigour).
+Note: this scores Scopus potential only. It says nothing about ABDC or FT50 fit.
+2. Overall score /10.
+3. Key strengths. Major weaknesses. Top 3 desk-rejection risks. What is missing.
+4. Classify the topic as: Strong, Promising with refinement, Weak, or Not recommended.
+5. Rewrite the topic into 2 stronger and more specific versions. For each: what changed, why it is stronger, and what risk remains.
+
+RULES: Do not invent sources. Scores are estimates with reasons. Plain English.

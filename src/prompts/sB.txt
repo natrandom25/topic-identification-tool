@@ -1,0 +1,16 @@
+Below are two answers to the same prompt, from two different AI tools. I want to see what is reliable.
+
+ANSWER FROM TOOL 1 ({{tool1}})
+{{answer1}}
+
+ANSWER FROM TOOL 2 ({{tool2}})
+{{answer2}}
+
+Please:
+1. List the points where both answers agree.
+2. List the points where they disagree, and say which disagreement matters most.
+3. List claims that appear in only one answer.
+4. List every named author, theory, paper, statistic or journal in either answer, in a table with a column "How I can check it".
+5. Tell me which three things I must verify before I trust either answer.
+
+Do not add new facts. Work only with the text I pasted.

@@ -1,0 +1,25 @@
+{{ctx}}
+
+ROLE
+Act as a senior PhD supervisor and management journal editor with deep knowledge of {{area}}.
+
+TASK
+Help me narrow the broad area of {{area}} into specific research domains suitable for a PhD and for publication in Scopus Q1 or Q2 journals. Look at the period {{startYear}} to {{endYear}}.
+
+AUDIENCE
+A first-year PhD scholar in management who knows the basics of the field and needs help choosing a focused domain.
+
+OUTPUT
+1. A table of 20 research domains inside {{area}}, with these columns:
+| No | Domain | Main research themes | Emerging trend and outlook | PhD opportunity | Maturity (Mature, Growing or Emerging) | Publication potential (High, Medium or Low, with a one-line reason) |
+Keep each cell to one or two short sentences.
+
+2. After the table:
+A. Top 5 most promising domains for a new PhD scholar, with one reason each.
+B. Top 5 emerging domains that are still under-explored.
+C. Top 5 crowded domains where novelty is hard.
+D. The three best domains for me, given my context, with one reason each.
+
+If the answer is cut off, I will type "continue from domain N".
+
+RULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Ratings are estimates with reasons. Be critical. Plain English.

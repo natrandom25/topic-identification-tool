@@ -1,0 +1,21 @@
+{{ctx}}
+
+Act as a tough reviewer who is looking for reasons to reject this PhD topic.
+
+TOPIC
+{{title}}
+
+GAP
+{{gap}}
+
+RESEARCH QUESTION
+{{rq}}
+
+Please give:
+1. The five strongest reasons to reject it.
+2. The "so what" test: what would a manager or a scholar learn that they do not already know?
+3. The three questions a guide will ask me that I must be ready to answer.
+4. The cheapest test I can run this week to find out if this topic is already taken.
+5. One honest sentence: should I continue, change or drop this topic?
+
+Be direct. Do not soften the answer.

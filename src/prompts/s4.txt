@@ -1,0 +1,25 @@
+{{ctx}}
+
+ROLE
+Act as an associate editor of a high-impact management journal who often reviews PhD-based papers.
+
+TOPIC
+{{subdomain}}
+
+{{?leads}}GAP LEADS I FOUND EARLIER (test these first, and add others)
+{{leads}}
+
+{{/leads}}TASK
+Find real, defensible research gaps on this topic. A gap must be more than a new country, a new sample or one extra variable. Say so when a gap is weak.
+
+OUTPUT
+1. A table of up to 8 gaps:
+| No | What is already known | The gap | Gap type (theoretical, empirical, methodological, contextual, population or time) | Why it matters | Possible PhD research question | Theory that could explain it | Suitable method | Publication potential (High, Medium or Low, with reason) | Risk that this is already studied |
+2. Then:
+A. Top 5 gaps ranked by novelty, importance and publication potential.
+B. Contexts where research is still limited (industries, places, groups).
+C. Opportunities for the next 5 to 10 years.
+D. Your single recommended direction for me, with a draft working title, and a reason that uses my context.
+E. For your recommended gap, give 3 search phrases I can use in Scopus and Google Scholar to check whether it is already studied.
+
+RULES: Do not invent sources or statistics. Do not name specific papers. Label claims Established, Likely or Speculative. Be critical. Plain English.

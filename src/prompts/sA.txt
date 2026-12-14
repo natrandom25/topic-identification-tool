@@ -1,0 +1,14 @@
+I will check my research gap against real papers myself. Do not list any papers, authors or journals.
+
+MY GAP
+{{gap}}
+
+MY RESEARCH QUESTION
+{{rq}}
+
+Please give me:
+1. Five search strings for Scopus using TITLE-ABS-KEY syntax, from narrow to broad, with AND, OR and quotation marks.
+2. Three simpler search phrases for Google Scholar.
+3. Ten synonyms or related terms for my main concepts, so I do not miss papers.
+4. A checklist of 6 questions I should ask about each paper I open, to decide whether it already covers my gap.
+5. Three signs that my gap is already taken, and three signs that it is still open.

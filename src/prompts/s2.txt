@@ -1,0 +1,21 @@
+{{ctx}}
+
+ROLE
+Act as a senior professor, PhD supervisor and journal editor with deep knowledge of {{domain}}.
+
+TASK
+Find and critically assess the most promising emerging research areas inside {{domain}} for the period {{startYear}} to {{endYear}}. Focus on areas that are academically significant, relevant to industry, suitable for a PhD, and able to reach Scopus Q1 or Q2 journals.
+
+OUTPUT
+1. A table of 10 emerging areas:
+| No | Area | Why it is emerging (technology, society, economy, rules, behaviour) | Industry relevance | PhD scope (a gap, a sample question, a possible theory, a possible method) | Maturity (Nascent, Emerging, Growing or Established) | Publication potential (High, Medium or Low, with reason) | Main risk (too new, too crowded, or hard to get data) |
+Keep cells short.
+
+2. After the table:
+A. Top 5 most promising areas for PhD research.
+B. Top 5 under-explored opportunities.
+C. Top 3 areas where I should NOT start, and why.
+D. A simple roadmap for an early-career PhD scholar, in 5 steps.
+E. If you had to pick ONE area for me, which one, and what would make that choice wrong?
+
+RULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Ratings are estimates with reasons. Be critical. Plain English.

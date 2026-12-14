@@ -1,0 +1,23 @@
+{{ctx}}
+
+ROLE
+Act as an expert in academic literature reviews and a senior management researcher.
+
+TOPIC
+{{subdomain}}
+
+TASK
+Map the existing academic literature on this topic in simple terms.
+
+OUTPUT
+1. A table with these columns:
+| Key theories | Well-known scholars (only those you are very sure exist; mark each "verify") | Major debates | Emerging themes (2025 to 2030) | Possible gaps |
+2. Then:
+A. Top 5 gaps, ranked by novelty, importance, feasibility and publication potential.
+B. Theories that could be extended, combined or challenged.
+C. For each of the top 5 gaps, give two search keywords or phrases I can use in Scopus or Google Scholar to check it.
+D. Which areas are well established, which are contested, and which are speculative.
+
+Do not give paper titles, years, journal names or page numbers.
+
+RULES: Do not invent sources or statistics. Label claims Established, Likely or Speculative. Be critical. Plain English.

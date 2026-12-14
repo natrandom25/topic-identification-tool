@@ -1,0 +1,911 @@
+{
+ "weights": {
+  "n": 0.25,
+  "f": 0.2,
+  "d": 0.2,
+  "t": 0.15,
+  "j": 0.2
+ },
+ "samples": [
+  {
+   "id": "mk1",
+   "area": "Marketing",
+   "topic": "Does AI use in marketing teams lift firm performance in Indian listed firms?",
+   "paper": {
+    "cite": "Mu and Zhang 2025",
+    "doi": "10.1007/s11747-024-01076-z",
+    "journal": "Journal of the Academy of Marketing Science",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Resource-based view",
+   "method": "Panel regression on annual-report text",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Test in India with annual-report mentions of AI in marketing"
+  },
+  {
+   "id": "mk2",
+   "area": "Marketing",
+   "topic": "AI companions and loneliness among urban young adults in India",
+   "paper": {
+    "cite": "De Freitas 2025",
+    "doi": "10.1093/jcr/ucaf040",
+    "journal": "Journal of Consumer Research",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Social connection theory",
+   "method": "Two-wave survey plus a small field experiment",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Check ethics approval early; the topic is sensitive"
+  },
+  {
+   "id": "mk3",
+   "area": "Marketing",
+   "topic": "Disclosing AI use in advertisements and consumer trust",
+   "paper": {
+    "cite": "Madathil 2025",
+    "doi": "10.1016/j.jretconser.2025.104381",
+    "journal": "Journal of Retailing and Consumer Services",
+    "ft50": false
+   },
+   "gap": "Method gap",
+   "theory": "Persuasion knowledge",
+   "method": "Online experiment (2 x 2)",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 5,
+    "d": 5,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Run in English and Hindi to test for language effects"
+  },
+  {
+   "id": "mk4",
+   "area": "Marketing",
+   "topic": "Generative AI chatbots in frontline service: customer acceptance of service robots",
+   "paper": {
+    "cite": "Wirtz and Stock-Homburg 2025",
+    "doi": "10.1177/10946705251340487",
+    "journal": "Journal of Service Research",
+    "ft50": false
+   },
+   "gap": "Conceptual gap",
+   "theory": "Service encounter theory",
+   "method": "Scenario experiment",
+   "data": "Easy",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 4,
+    "d": 5,
+    "t": 3,
+    "j": 4
+   },
+   "tip": "Banking or telecom service settings fit SIDTM well"
+  },
+  {
+   "id": "mk5",
+   "area": "Marketing",
+   "topic": "Employee fear of AI service robots in Indian hotels",
+   "paper": {
+    "cite": "Xu 2025",
+    "doi": "10.1016/j.ijhm.2025.104162",
+    "journal": "International Journal of Hospitality Management",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Conservation of resources theory",
+   "method": "Survey, PLS-SEM",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Hospitality access needs a gatekeeper; plan for it"
+  },
+  {
+   "id": "hr1",
+   "area": "HRM and OB",
+   "topic": "Algorithmic management and gig workers: the good and bad effects",
+   "paper": {
+    "cite": "Zhou 2025",
+    "doi": "10.1002/hrm.70009",
+    "journal": "Human Resource Management",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Attribution theory",
+   "method": "Two-wave survey of delivery or ride workers",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Platform workers are hard to reach; use union or driver groups"
+  },
+  {
+   "id": "hr2",
+   "area": "HRM and OB",
+   "topic": "Algorithmic management and unsafe behaviour of gig workers",
+   "paper": {
+    "cite": "Zhu 2026",
+    "doi": "10.1002/hrm.70073",
+    "journal": "Human Resource Management",
+    "ft50": false
+   },
+   "gap": "Mechanism gap",
+   "theory": "Job demands-resources model",
+   "method": "Survey with moderated mediation",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Road-safety angle is strong for India"
+  },
+  {
+   "id": "hr3",
+   "area": "HRM and OB",
+   "topic": "AI adoption and employee service performance: gain or pain",
+   "paper": {
+    "cite": "Quan 2025",
+    "doi": "10.1002/job.70023",
+    "journal": "Journal of Organizational Behavior",
+    "ft50": false
+   },
+   "gap": "Boundary gap",
+   "theory": "Job demands-resources model",
+   "method": "Multi-source survey",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Test moderators such as digital skill and job security"
+  },
+  {
+   "id": "hr4",
+   "area": "HRM and OB",
+   "topic": "Human and AI teams: how workers read signals about the AI teammate",
+   "paper": {
+    "cite": "Smith 2025",
+    "doi": "10.1002/job.2856",
+    "journal": "Journal of Organizational Behavior",
+    "ft50": false
+   },
+   "gap": "Theory gap",
+   "theory": "Signaling theory",
+   "method": "Lab or vignette experiment",
+   "data": "Easy",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 4,
+    "f": 4,
+    "d": 5,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Student samples are weak; add working managers"
+  },
+  {
+   "id": "hr5",
+   "area": "HRM and OB",
+   "topic": "Work experience of gig platform workers in India",
+   "paper": {
+    "cite": "Malhotra and Agrawal 2025",
+    "doi": "10.1111/ntwe.12337",
+    "journal": "New Technology, Work and Employment",
+    "ft50": false
+   },
+   "gap": "Replication gap",
+   "theory": "Labour process theory",
+   "method": "Qualitative interviews",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 3,
+    "j": 3
+   },
+   "tip": "Very close to the sample; do not copy, extend to a new city or platform"
+  },
+  {
+   "id": "st1",
+   "area": "Strategy and innovation",
+   "topic": "How AI improves decision making: lessons from a game with clear outcomes",
+   "paper": {
+    "cite": "Choi 2025",
+    "doi": "10.1002/smj.3694",
+    "journal": "Strategic Management Journal",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Behavioural theory of the firm",
+   "method": "Archival data analysis",
+   "data": "Hard",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 5,
+    "f": 2,
+    "d": 2,
+    "t": 4,
+    "j": 5
+   },
+   "tip": "Needs special data; feasible only with a data partner"
+  },
+  {
+   "id": "st2",
+   "area": "Strategy and innovation",
+   "topic": "Innovation intermediaries and digital change in SMEs",
+   "paper": {
+    "cite": "Hafeez 2025",
+    "doi": "10.1016/j.lrp.2025.102525",
+    "journal": "Long Range Planning",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Dynamic capabilities",
+   "method": "Survey of SMEs, SEM",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 5,
+    "j": 4
+   },
+   "tip": "MSME clusters in Pune and Coimbatore are reachable"
+  },
+  {
+   "id": "st3",
+   "area": "Strategy and innovation",
+   "topic": "Generative AI and routines in creative work",
+   "paper": {
+    "cite": "Chu 2025",
+    "doi": "10.1016/j.technovation.2025.103209",
+    "journal": "Technovation",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Organizational routines theory",
+   "method": "Multiple case study",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Advertising and design studios are good sites"
+  },
+  {
+   "id": "st4",
+   "area": "Strategy and innovation",
+   "topic": "Strategic AI orientation and technological innovation",
+   "paper": {
+    "cite": "Eicke 2025",
+    "doi": "10.1111/jpim.70001",
+    "journal": "Journal of Product Innovation Management",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Resource-based view",
+   "method": "Text analysis plus panel data",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Use annual reports of Indian listed firms"
+  },
+  {
+   "id": "st5",
+   "area": "Strategy and innovation",
+   "topic": "SME use of AI and the digital divide in a crisis",
+   "paper": {
+    "cite": "Muhammad 2025",
+    "doi": "10.1016/j.techfore.2025.124184",
+    "journal": "Technological Forecasting and Social Change",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Digital divide theory",
+   "method": "Survey, SEM",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 2,
+    "f": 5,
+    "d": 4,
+    "t": 3,
+    "j": 3
+   },
+   "tip": "Crowded; needs a sharp angle such as post-flood or post-COVID recovery"
+  },
+  {
+   "id": "op1",
+   "area": "Operations and supply chain",
+   "topic": "AI capability of buyer and supplier and supply chain resilience",
+   "paper": {
+    "cite": "Lu 2025",
+    "doi": "10.1108/ijopm-09-2024-0790",
+    "journal": "International Journal of Operations and Production Management",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Dynamic capabilities",
+   "method": "Dyadic survey",
+   "data": "Hard",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 2,
+    "d": 2,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Matched buyer and supplier data is the hard part"
+  },
+  {
+   "id": "op2",
+   "area": "Operations and supply chain",
+   "topic": "Planning systems as drivers of supply chain resilience",
+   "paper": {
+    "cite": "Swink 2025",
+    "doi": "10.1177/10591478251320528",
+    "journal": "Production and Operations Management",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Information processing theory",
+   "method": "Archival firm data",
+   "data": "Hard",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 2,
+    "d": 2,
+    "t": 4,
+    "j": 5
+   },
+   "tip": "Needs inventory data; use public listed-firm filings"
+  },
+  {
+   "id": "op3",
+   "area": "Operations and supply chain",
+   "topic": "Blockchain adoption: stability against flexibility in resilience",
+   "paper": {
+    "cite": "Zhou 2025",
+    "doi": "10.1016/j.ijpe.2025.109671",
+    "journal": "International Journal of Production Economics",
+    "ft50": false
+   },
+   "gap": "Mechanism gap",
+   "theory": "Dynamic capabilities",
+   "method": "Survey, SEM",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Close to your own blockchain work; check that you add something new"
+  },
+  {
+   "id": "op4",
+   "area": "Operations and supply chain",
+   "topic": "Which resilience options fit which disruption",
+   "paper": {
+    "cite": "Scholten 2025",
+    "doi": "10.1111/jscm.12342",
+    "journal": "Journal of Supply Chain Management",
+    "ft50": false
+   },
+   "gap": "Method gap",
+   "theory": "Contingency theory",
+   "method": "Case study or Delphi study",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 4,
+    "t": 3,
+    "j": 4
+   },
+   "tip": "Delphi with industry experts is quick to run"
+  },
+  {
+   "id": "is1",
+   "area": "Information systems",
+   "topic": "Generative AI shopping assistants and buyer motivation",
+   "paper": {
+    "cite": "Xie 2026",
+    "doi": "10.1016/j.ijinfomgt.2025.102983",
+    "journal": "International Journal of Information Management",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Self-determination theory",
+   "method": "Survey or experiment",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 5,
+    "d": 5,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Quick but crowded; pick one product category"
+  },
+  {
+   "id": "is2",
+   "area": "Information systems",
+   "topic": "Experts and AI at the edge of what AI can do",
+   "paper": {
+    "cite": "Dell'Acqua 2026",
+    "doi": "10.1287/orsc.2025.21838",
+    "journal": "Organization Science",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Task-technology fit",
+   "method": "Field or lab experiment",
+   "data": "Hard",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 2,
+    "d": 2,
+    "t": 4,
+    "j": 5
+   },
+   "tip": "Needs a firm partner; replicate with students on a smaller task first"
+  },
+  {
+   "id": "is3",
+   "area": "Information systems",
+   "topic": "Strategic adoption of generative AI in organisations",
+   "paper": {
+    "cite": "Seifdar and Amiri 2025",
+    "doi": "10.1016/j.ijinfomgt.2025.102932",
+    "journal": "International Journal of Information Management",
+    "ft50": false
+   },
+   "gap": "Method gap",
+   "theory": "Network theory",
+   "method": "Agent-based model",
+   "data": "Easy",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 4,
+    "f": 4,
+    "d": 5,
+    "t": 3,
+    "j": 3
+   },
+   "tip": "Model-based; no survey needed"
+  },
+  {
+   "id": "fn1",
+   "area": "Finance and fintech",
+   "topic": "Digital financial inclusion and entrepreneurship",
+   "paper": {
+    "cite": "Wei 2025",
+    "doi": "10.1016/j.irfa.2024.103806",
+    "journal": "International Review of Financial Analysis",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Financial inclusion theory",
+   "method": "Panel regression by state or district",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 4,
+    "t": 3,
+    "j": 3
+   },
+   "tip": "RBI and NSO open data can be used"
+  },
+  {
+   "id": "fn2",
+   "area": "Finance and fintech",
+   "topic": "How fintech literature reviews are built",
+   "paper": {
+    "cite": "Pandey 2025",
+    "doi": "10.1016/j.frl.2025.107249",
+    "journal": "Finance Research Letters",
+    "ft50": false
+   },
+   "gap": "Method gap",
+   "theory": "Not needed",
+   "method": "Bibliometric plus systematic review",
+   "data": "Easy",
+   "maturity": "Crowded",
+   "saturation": "High",
+   "r": {
+    "n": 2,
+    "f": 5,
+    "d": 5,
+    "t": 2,
+    "j": 2
+   },
+   "tip": "Reviews on fintech are many; do not choose this without a new angle"
+  },
+  {
+   "id": "fn3",
+   "area": "Finance and fintech",
+   "topic": "Fintech lenders against banks in credit competition",
+   "paper": {
+    "cite": "Serfes 2025",
+    "doi": "10.1016/j.jbankfin.2024.107338",
+    "journal": "Journal of Banking and Finance",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Industrial organisation",
+   "method": "Theory model with simulation",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Needs strong economic modelling skill"
+  },
+  {
+   "id": "fn4",
+   "area": "Finance and fintech",
+   "topic": "Mobile payment adoption: comparing three models",
+   "paper": {
+    "cite": "Srivastava and Shunmugasundaram 2025",
+    "doi": "10.1108/md-02-2025-0338",
+    "journal": "Management Decision",
+    "ft50": false
+   },
+   "gap": "Replication gap",
+   "theory": "UTAUT and TAM",
+   "method": "Survey, SEM",
+   "data": "Easy",
+   "maturity": "Crowded",
+   "saturation": "High",
+   "r": {
+    "n": 2,
+    "f": 5,
+    "d": 5,
+    "t": 3,
+    "j": 3
+   },
+   "tip": "Very crowded in India; skip unless you bring a new construct"
+  },
+  {
+   "id": "en1",
+   "area": "Entrepreneurship",
+   "topic": "How startups use generative AI for growth",
+   "paper": {
+    "cite": "Rezazadeh 2025",
+    "doi": "10.1016/j.jbusres.2025.115320",
+    "journal": "Journal of Business Research",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Dynamic capabilities",
+   "method": "Qualitative multiple case study",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Incubators in Pune give access to founders"
+  },
+  {
+   "id": "en2",
+   "area": "Entrepreneurship",
+   "topic": "How founders find meaning in venturing",
+   "paper": {
+    "cite": "Seyb 2025",
+    "doi": "10.1016/j.jbusvent.2025.106526",
+    "journal": "Journal of Business Venturing",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Meaning-making theory",
+   "method": "Interview study",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 5
+   },
+   "tip": "Top-tier fit needs deep qualitative craft"
+  },
+  {
+   "id": "es1",
+   "area": "Sustainability and ESG",
+   "topic": "Does closeness to regulators reduce ESG greenwashing",
+   "paper": {
+    "cite": "Zhao 2026",
+    "doi": "10.1002/bse.70754",
+    "journal": "Business Strategy and the Environment",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Legitimacy theory",
+   "method": "Panel regression with text scores",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 4,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Use BRSR filings of Indian listed firms"
+  },
+  {
+   "id": "es2",
+   "area": "Sustainability and ESG",
+   "topic": "ESG-linked pay and greenwashing",
+   "paper": {
+    "cite": "Yahya 2026",
+    "doi": "10.1002/bse.71837",
+    "journal": "Business Strategy and the Environment",
+    "ft50": false
+   },
+   "gap": "Mechanism gap",
+   "theory": "Agency theory",
+   "method": "Panel regression",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Pay data in India is limited; check availability first"
+  },
+  {
+   "id": "es3",
+   "area": "Sustainability and ESG",
+   "topic": "Management attention to digital change and energy use",
+   "paper": {
+    "cite": "Xi 2026",
+    "doi": "10.1016/j.techfore.2025.124519",
+    "journal": "Technological Forecasting and Social Change",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Attention-based view",
+   "method": "Text analysis plus panel data",
+   "data": "Medium",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 4,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 4
+   },
+   "tip": "Combine annual report text with energy data"
+  },
+  {
+   "id": "hc1",
+   "area": "Healthcare management",
+   "topic": "Acceptance of digital health tools in health and aged care",
+   "paper": {
+    "cite": "Dondapati 2026",
+    "doi": "10.1097/hmr.0000000000000486",
+    "journal": "Health Care Management Review",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "UTAUT",
+   "method": "Survey of hospital staff",
+   "data": "Medium",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 3,
+    "f": 3,
+    "d": 3,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Hospital access needs approval letters; start early"
+  },
+  {
+   "id": "ed1",
+   "area": "Education management",
+   "topic": "Generative AI adoption in business schools",
+   "paper": {
+    "cite": "Yu 2026",
+    "doi": "10.1016/j.ijme.2025.101323",
+    "journal": "The International Journal of Management Education",
+    "ft50": false
+   },
+   "gap": "Context gap",
+   "theory": "Technology acceptance model",
+   "method": "Survey of faculty and students",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 3,
+    "f": 5,
+    "d": 5,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Natural fit for your own course; ethics clear, access easy"
+  },
+  {
+   "id": "ed2",
+   "area": "Education management",
+   "topic": "Teaching project management with generative AI",
+   "paper": {
+    "cite": "Ruark and Biazzin 2025",
+    "doi": "10.1016/j.ijme.2025.101232",
+    "journal": "The International Journal of Management Education",
+    "ft50": false
+   },
+   "gap": "Method gap",
+   "theory": "Experiential learning",
+   "method": "Action research in class",
+   "data": "Easy",
+   "maturity": "Emerging",
+   "saturation": "Low",
+   "r": {
+    "n": 3,
+    "f": 5,
+    "d": 5,
+    "t": 4,
+    "j": 3
+   },
+   "tip": "Good for a first paper; plan the study design before the term starts"
+  },
+  {
+   "id": "ib1",
+   "area": "International business",
+   "topic": "How multinationals respond to geopolitical tension and sanctions",
+   "paper": {
+    "cite": "Sawant 2026",
+    "doi": "10.1057/s41267-026-00891-6",
+    "journal": "Journal of International Business Studies",
+    "ft50": true
+   },
+   "gap": "Context gap",
+   "theory": "Institutional theory",
+   "method": "Archival data or case studies",
+   "data": "Hard",
+   "maturity": "Growing",
+   "saturation": "Medium",
+   "r": {
+    "n": 4,
+    "f": 2,
+    "d": 2,
+    "t": 4,
+    "j": 5
+   },
+   "tip": "Indian firms and Russia sanctions is a live angle"
+  },
+  {
+   "id": "tr1",
+   "area": "Tourism and hospitality",
+   "topic": "Generative AI in tourism: where the research is heading",
+   "paper": {
+    "cite": "Li 2025",
+    "doi": "10.1016/j.tourman.2025.105179",
+    "journal": "Tourism Management",
+    "ft50": false
+   },
+   "gap": "Conceptual gap",
+   "theory": "Not needed",
+   "method": "Systematic review",
+   "data": "Easy",
+   "maturity": "Growing",
+   "saturation": "High",
+   "r": {
+    "n": 2,
+    "f": 5,
+    "d": 5,
+    "t": 2,
+    "j": 3
+   },
+   "tip": "Reviews are crowded; a narrow sub-question is needed"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{{ctx}}
+
+ROLE
+Act as a senior management researcher and PhD supervisor who is skilled in theory building.
+
+TOPIC
+{{title}}
+
+RESEARCH QUESTION
+{{rq}}
+
+TASK
+Build a simple, theory-based conceptual framework. Keep it small: no more than 3 independent variables, 1 dependent variable, 1 mediator and 1 moderator, unless you can justify more. Do not add variables just to look complex.
+
+OUTPUT
+1. Independent variables, dependent variable(s), mediators and moderators, with a one-line reason for each.
+2. The theories that explain the relationships, and why each one fits (do not only list names; mark each "verify").
+3. For each relationship: direction, theoretical reason, mechanism, whether it is direct, mediated or moderated, and a boundary condition.
+4. A text diagram, for example:
+IV1, IV2 --> Mediator --> DV
+Moderator --> (affects the link between Mediator and DV)
+5. Hypotheses (for a quantitative study) or propositions (for a qualitative study).
+6. A short self-check on: theory fit, novelty, parsimony, testability, feasibility, contribution. Name the weakest one.
+
+RULES: Do not invent sources. Label claims Established, Likely or Speculative. Be critical. Plain English.

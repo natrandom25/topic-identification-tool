@@ -1,4 +1,4 @@
-# Topic Identification Tool
+# Topic Identification Tool for MBA Research
 
 One HTML file for scholars: `dist/Topic_Identification_Tool.html` (also copied one level up). Open it in Chrome or Edge. No internet, no install, no other files.
 
